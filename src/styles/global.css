@@ -1,7 +1,6 @@
 @import '@fontsource/ibm-plex-sans-arabic/400.css';
 @import '@fontsource/ibm-plex-sans-arabic/500.css';
 @import '@fontsource/amiri/400.css';
-@import '@fontsource-variable/fraunces';
 
 /* ───────────── Tokens ───────────── */
 :root {
@@ -51,9 +50,9 @@
   color-scheme: light;
 }
 :root[lang='en'] {
-  --font-display: 'Fraunces Variable', Georgia, serif;
-  --lh-display: 1.02;
-  --track-display: -.02em;
+  --font-display: 'Amiri', Georgia, serif;
+  --lh-display: 1.08;
+  --track-display: -.01em;
 }
 
 /* ───────────── Base ───────────── */
@@ -85,7 +84,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
 .section { padding-block: var(--space-9); }
 .display { font-family: var(--font-display); line-height: var(--lh-display); letter-spacing: var(--track-display); font-weight: 400; }
-:lang(en) .display { font-variation-settings: 'opsz' 144, 'SOFT' 30; font-weight: 380; }
 .h-hero { font-size: var(--fs-hero); }
 .h-1 { font-size: var(--fs-3xl); }
 .h-2 { font-size: var(--fs-2xl); }
@@ -303,7 +301,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .form-grid { display: grid; gap: 1rem 1.2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .form-grid .full { grid-column: 1 / -1; }
 @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
-.notice { padding: 1rem 1.2rem; border-radius: 12px; background: var(--paper-2); border-inline-start: 3px solid var(--red); font-size: var(--fs-sm); }
+.notice { position: relative; padding: 1rem 1.2rem; padding-inline-start: 2.4rem; border-radius: 12px; background: var(--paper-2); font-size: var(--fs-sm); }
+.notice::before { content: ''; position: absolute; inset-inline-start: 1.05rem; top: 1.45rem; inline-size: .5rem; block-size: .5rem; background: var(--red); transform: rotate(45deg); }
 
 /* Paper-plane send button (adapted from UI Moments "Paper Plane", MIT) */
 .send { min-inline-size: 190px; }

@@ -30,7 +30,7 @@ npx playwright install chromium && npm test
 | ![](docs/screenshots/mobile-ar-home.jpg) | ![](docs/screenshots/desktop-ar-products_51.jpg) |
 
 ## Stack
-Astro (static) · GSAP (ScrollTrigger, SplitText, Flip) · UI Moments helpers (MIT, vendored with license in `src/scripts/vendor/`) · IBM Plex Sans Arabic, Amiri, Fraunces (OFL, self-hosted) · Playwright + axe-core.
+Astro (static) · GSAP (ScrollTrigger, SplitText, Flip) · UI Moments helpers (MIT, vendored with license in `src/scripts/vendor/`) · IBM Plex Sans Arabic, Amiri (OFL, self-hosted) · Playwright + axe-core.
 
 ## Content
 All product names, descriptions, photos, the logo and contact details belong to مؤسسة محمد عبد الله محمد الروضان للأثاث and were taken from their public website for this proposal. Raw crawl data: `data/source/`.

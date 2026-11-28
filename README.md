@@ -4,6 +4,8 @@
 > **نموذج تصميم مقترح للعرض على الإدارة — ليس الموقع الرسمي.** النماذج تجريبية ولا ترسل أي بيانات.
 > **Proposed design prototype for management review — not the official website.** Forms are demos and send no data.
 
+**🔗 المعاينة المباشرة / Live preview:** https://sketo44.github.io/alrawdan-furniture-redesign/
+
 ![Home](docs/screenshots/desktop-ar-home.jpg)
 
 موقع ثنائي اللغة (عربي RTL / English) بأسلوب Modern Luxury Editorial، مبني على المحتوى والصور الأصلية لموقع

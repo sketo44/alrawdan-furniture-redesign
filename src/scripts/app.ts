@@ -98,6 +98,10 @@ $$('[data-stepper]').forEach(s => mountStepper(s));
 /* Pointer effects */
 mountPointer();
 
+/* Hero ornament from the logo (static; also drawn with reduced motion) */
+const heroEl = $('[data-hero]');
+if (heroEl) import('./hero-lines').then(m => m.drawHeroLines(heroEl));
+
 /* Lazy feature modules */
 if (motionOK() && $('[data-split], [data-hero], [data-count]')) import('./motion').then(m => m.mountMotion());
 const cf = $('[data-coverflow]');

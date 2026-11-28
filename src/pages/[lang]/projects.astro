@@ -15,6 +15,7 @@ const p = d.projects;
   </header>
   <section class="wrap section proj" aria-labelledby="pe">
     <div class="proj__empty on-navy" data-light data-reveal>
+      <div class="ribbon" aria-hidden="true"></div>
       <div class="proj__arch" aria-hidden="true"><span></span></div>
       <h2 id="pe" class="display h-2">{p.emptyTitle}</h2>
       <p>{p.empty}</p>
@@ -30,6 +31,8 @@ const p = d.projects;
 <style>
   .proj { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
   .proj__empty { display: grid; gap: 1.3rem; justify-items: start; padding: clamp(2rem, 5vw, 4rem); border-radius: 28px; background: var(--navy); color: var(--on-navy); overflow: hidden; }
+  .proj__empty { position: relative; padding-bottom: calc(clamp(2rem, 5vw, 4rem) + 48px) !important; }
+  .proj__empty > .ribbon { position: absolute; inset-inline: 0; bottom: 0; }
   .proj__empty .display { color: #fff; }
   .proj__empty p { color: var(--on-navy-2); max-width: 52ch; }
   .proj__arch { inline-size: 88px; block-size: 110px; border: 2px solid rgb(243 239 230 / .5); border-bottom: 0; border-radius: 44px 44px 0 0; display: grid; place-items: center; }

@@ -323,6 +323,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .ltr-num { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 @media (max-width: 860px) { .footer__top { grid-template-columns: 1fr; } }
 
+/* Ribbon: pillars, Kufic hook and baseline drawn at the logo's even line weight */
+.ribbon { block-size: 64px; pointer-events: none; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='64' viewBox='0 0 96 64'><g fill='none' stroke='%23f3efe6' stroke-opacity='.2' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M8 64V14a8 8 0 0 1 16 0v50'/><path d='M36 64V34a6 6 0 0 1 12 0v30'/><path d='M60 64V26h28v22H72v-8'/></g><path d='M0 62.5H96' stroke='%23f3efe6' stroke-opacity='.2' stroke-width='3'/></svg>") repeat-x left bottom / 96px 64px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.ribbon--top { position: absolute; inset-inline: 0; top: 0; transform: scaleY(-1); }
+.footer { position: relative; overflow: hidden; }
+
 /* Follow-the-light surface */
 [data-light] { position: relative; isolation: isolate; }
 [data-light]::after {

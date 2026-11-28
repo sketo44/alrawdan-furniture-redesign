@@ -293,3 +293,25 @@ test.describe('reduced motion', () => {
     await expect(page.locator('[data-count-out]')).toHaveText('3');
   });
 });
+
+test('logo diamond never overlaps the white doorway (rest and early scroll)', async ({ page }) => {
+  await page.goto('/ar/');
+  await page.waitForTimeout(1800);
+  const gap = () => page.evaluate(() => {
+    const d = document.querySelector('.hero__diamond')!;
+    if (getComputedStyle(d).opacity === '0' || getComputedStyle(d).visibility === 'hidden') return 999;
+    const st = document.querySelector<HTMLElement>('[data-hero-stage]')!;
+    const top = parseFloat(getComputedStyle(st).clipPath.match(/inset\(([-\d.]+)px/)?.[1] ?? '0');
+    return Math.round(st.getBoundingClientRect().top + top - d.getBoundingClientRect().bottom);
+  });
+  expect(await gap()).toBeGreaterThanOrEqual(0);
+  // Buttons stay clear of the diamond at rest.
+  const btnBottom = await page.locator('.hero__ctas').evaluate(e => e.getBoundingClientRect().bottom);
+  const dTop = await page.locator('.hero__diamond').evaluate(e => e.getBoundingClientRect().top);
+  expect(dTop).toBeGreaterThan(btnBottom);
+  for (const f of [0.03, 0.06, 0.1, 0.16]) {
+    await page.evaluate(f => scrollTo(0, (document.querySelector<HTMLElement>('[data-hero]')!.offsetHeight - innerHeight) * f), f);
+    await page.waitForTimeout(1100);
+    expect(await gap(), `scroll ${f}`).toBeGreaterThanOrEqual(-1);
+  }
+});

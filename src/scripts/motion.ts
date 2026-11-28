@@ -4,6 +4,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import { $, $$ } from './env';
+import { archGeom, archClip } from './hero-lines';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -44,21 +45,24 @@ function mountHero(hero: HTMLElement) {
   const diamond = $('.hero__diamond', hero);
   const scroll = $('.hero__scroll', hero);
 
-  const arch = () => {
-    const w = innerWidth, h = innerHeight, m = w < 760;
-    const aw = m ? w * 0.74 : Math.min(470, Math.max(250, w * 0.3));
-    const ah = m ? h * 0.4 : Math.min(h * 0.40, 440);
-    const side = (w - aw) / 2;
-    return `inset(${h - ah}px ${side}px 0px ${side}px round ${aw / 2}px ${aw / 2}px 0px 0px)`;
-  };
+  const echo = $('[data-hero-echo]', hero);
+  const ribbon = $('.hero__ribbon', hero);
+  const arch = () => archClip(archGeom(stage));
+  // How far the apex travels while the doorway opens to full screen.
+  const rise = () => -archGeom(stage).top;
 
-  gsap.from(stage, { yPercent: 18, duration: 1.4, ease: 'expo.out', delay: .1 });
+  gsap.from([stage, echo, diamond], { y: () => stage.clientHeight * 0.18, duration: 1.4, ease: 'expo.out', delay: .1 });
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true },
   });
   tl.to(copy, { yPercent: -18, autoAlpha: 0, duration: 0.24 }, 0)
-    .to([diamond, scroll], { autoAlpha: 0, duration: 0.1 }, 0)
+    .to(scroll, { autoAlpha: 0, duration: 0.1 }, 0)
+    // The diamond and the outline arch ride up with the apex instead of being overtaken by it.
+    .to([diamond, echo], { y: rise, duration: 0.34, ease: 'power2.inOut' }, 0.02)
+    .to(echo, { autoAlpha: 0, duration: 0.12 }, 0.04)
+    .to(ribbon, { autoAlpha: 0, duration: 0.14 }, 0.02)
+    .to(diamond, { autoAlpha: 0, duration: 0.08 }, 0.26)
     .fromTo(stage, { clipPath: arch }, { clipPath: 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)', duration: 0.34, ease: 'power2.inOut', immediateRender: true }, 0.02)
     .to(media, { scale: 1.32, yPercent: -10, duration: 0.34, ease: 'power2.inOut' }, 0.02)
     .to(caps[0], { autoAlpha: 1, duration: 0.06 }, 0.3);

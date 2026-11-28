@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../lib/catalog';
+import { t, href, langs, type Lang } from '../../lib/i18n';
+export function getStaticPaths() { return langs.map(lang => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const d = t[lang];
+const c = d.contact;
+const roles = { sales: c.sales, gm: c.gm, mobile: c.mobile } as const;
+---
+<Base lang={lang} page="contact" path="contact" title={c.title}>
+  <header class="phead wrap">
+    <ol class="crumbs"><li><a href={href(lang)}>{d.nav.home}</a></li><li aria-current="page">{c.title}</li></ol>
+    <h1 class="display h-1" data-split>{c.title}</h1>
+    <p class="lead" data-reveal>{c.lead}</p>
+  </header>
+  <div class="wrap section cgrid">
+    <section class="cinfo" aria-label={c.title}>
+      <div class="cblock" data-reveal>
+        <h2 class="kicker"><Icon name="pin" />{c.address}</h2>
+        <address><p class="display h-3">{site.name[lang]}</p>{site.address[lang].map(l => <p>{l}</p>)}</address>
+      </div>
+      <div class="cblock" data-reveal>
+        <h2 class="kicker"><Icon name="phone" />{c.phones}</h2>
+        <ul class="plist">
+          {site.phones.map(ph => <li><span class="muted">{roles[ph.role as keyof typeof roles]}</span><a class="ltr-num link-u big" href={`tel:${ph.number}`}>{ph.display}</a></li>)}
+          <li><span class="muted">{c.fax}</span><span class="ltr-num">{site.fax}</span></li>
+        </ul>
+      </div>
+      <div class="cblock" data-reveal>
+        <h2 class="kicker"><Icon name="mail" />{c.email}</h2>
+        <a class="link-u big" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+      <div class="cblock" data-reveal>
+        <h2 class="kicker"><Icon name="clock" />{c.hours}</h2>
+        <ul>{site.hours[lang].map(h => <li class="big">{h}</li>)}</ul>
+        <p class="muted small">{c.hoursNote}</p>
+      </div>
+    </section>
+    <section class="cform" aria-labelledby="cf">
+      <form data-contact-form data-success="contact-ok" aria-labelledby="cf">
+        <h2 id="cf" class="display h-3">{c.formTitle}</h2>
+        <p class="notice">{c.demo}</p>
+        <div class="form-grid">
+          <div class="field full"><label for="c-name">{d.quote.name}</label><input id="c-name" name="name" required autocomplete="name" /><span class="field__err" aria-live="polite"></span></div>
+          <div class="field"><label for="c-phone">{d.quote.phone}</label><input id="c-phone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05XXXXXXXX" /><span class="field__err" aria-live="polite"></span></div>
+          <div class="field"><label for="c-email">{d.quote.email}</label><input id="c-email" name="email" type="email" autocomplete="email" dir="ltr" /><span class="field__err" aria-live="polite"></span></div>
+          <div class="field full"><label for="c-msg">{c.message}</label><textarea id="c-msg" name="message" required></textarea><span class="field__err" aria-live="polite"></span></div>
+        </div>
+        <button class="btn send" type="submit" data-send data-label={c.send} data-sent-label={c.sent} data-magnetic>
+          <span class="send-plane" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M17.5 2.5 9 11M17.5 2.5l-5 15-3.5-6.5L2.5 7.5l15-5Z"/></svg></span>
+          <span data-send-label>{c.send}</span>
+        </button>
+      </form>
+      <div class="qok" id="contact-ok" hidden tabindex="-1" role="status">
+        <p class="kicker">{c.sent}</p>
+        <p class="notice">{c.demo}</p>
+        <button type="button" class="btn btn--ghost" data-again>{d.quote.again}</button>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .cgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; padding-top: 3rem; }
+  .cinfo { display: grid; gap: 2.4rem; }
+  .cblock { display: grid; gap: .8rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+  .cblock .kicker { gap: .5rem; }
+  .cblock .kicker::before { display: none; }
+  .cblock .kicker :global(svg) { color: var(--red); }
+  address { font-style: normal; display: grid; gap: .2rem; }
+  .plist { display: grid; gap: .7rem; }
+  .plist li { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+  .big { font-size: var(--fs-lg); }
+  .small { font-size: var(--fs-xs); }
+  .cform { padding: clamp(1.2rem, 3vw, 2.2rem); border-radius: 24px; background: var(--stage); border: 1px solid var(--line); }
+  .cform form { display: grid; gap: 1.3rem; }
+  .qok { display: grid; gap: 1rem; justify-items: start; outline: none; }
+  @media (max-width: 960px) { .cgrid { grid-template-columns: 1fr; } }
+</style>

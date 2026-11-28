@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import Media from '../../components/Media.astro';
+import { Image } from 'astro:assets';
+import markNavy from '../../assets/brand/mark-navy.png';
+import { site, products, categories } from '../../lib/catalog';
+import { t, href, langs, type Lang } from '../../lib/i18n';
+export function getStaticPaths() { return langs.map(lang => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const d = t[lang];
+const a = d.about;
+const facts = lang === 'ar'
+  ? [['الاسم', site.name.ar], ['الشعار', site.slogan.ar], ['المقر', site.address.ar.join('، ')], ['عدد المنتجات المنشورة', String(products.length)], ['عدد التصنيفات', String(categories.length)], ['الضمان', 'جميع المنتجات مضمونة ضد عيوب الصناعة']]
+  : [['Name', site.name.en], ['Motto', site.slogan.en], ['Location', site.address.en.join(', ')], ['Published products', String(products.length)], ['Categories', String(categories.length)], ['Guarantee', 'All products are guaranteed against manufacturing defects']];
+---
+<Base lang={lang} page="about" path="about" title={a.title}>
+  <header class="phead wrap">
+    <ol class="crumbs"><li><a href={href(lang)}>{d.nav.home}</a></li><li aria-current="page">{a.title}</li></ol>
+    <h1 class="display h-1" data-split>{a.title}</h1>
+    <p class="lead" data-reveal>{a.lead}</p>
+  </header>
+  <div class="wrap section about">
+    <figure class="about__mark" data-reveal>
+      <Image src={markNavy} alt={site.name[lang]} width={360} format="webp" />
+      <figcaption class="display h-3">{site.slogan[lang]}</figcaption>
+    </figure>
+    <div class="about__body">
+      <p class="display h-3" data-reveal>{a.p1}</p>
+      <p class="muted" data-reveal>{a.p2}</p>
+      <h2 class="kicker" data-reveal>{a.facts}</h2>
+      <dl class="facts" data-reveal>
+        {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+    </div>
+  </div>
+  <div class="wrap brandband" data-reveal>
+    <Media file={site.heroSlide} alt={`${site.name[lang]} — ${site.slogan[lang]}`} fit="cover" sizes="(min-width: 1400px) 1360px, 100vw" widths={[640, 1140]} />
+  </div>
+  <section class="wrap section missing" aria-labelledby="miss">
+    <h2 id="miss" class="kicker">{a.missingTitle}</h2>
+    <ul class="missing__list">{a.missing.map((m, i) => <li data-reveal style={`--d:${i * 0.04}s`}><span class="ltr-num">{String(i + 1).padStart(2, '0')}</span>{m}</li>)}</ul>
+    <p class="notice" data-reveal>{a.missingNote}</p>
+  </section>
+</Base>
+
+<style>
+  .about { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .about__mark { margin: 0; display: grid; gap: 1.4rem; justify-items: center; padding: clamp(2rem, 5vw, 4rem); border-radius: 28px; background: var(--stage); border: 1px solid var(--line); position: sticky; top: calc(var(--header-offset, 76px) + 1rem); }
+  .about__mark :global(img) { inline-size: min(70%, 240px); }
+  .about__mark figcaption { color: var(--navy); }
+  .about__body { display: grid; gap: 1.6rem; }
+  .facts { margin: 0; border-top: 1px solid var(--line); }
+  .facts div { display: grid; grid-template-columns: 12rem 1fr; gap: 1rem; padding-block: .9rem; border-bottom: 1px solid var(--line); }
+  .facts dt { color: var(--ink-2); font-size: var(--fs-sm); }
+  .facts dd { margin: 0; }
+  .brandband :global(.media) { aspect-ratio: 1125 / 382; border-radius: 22px; }
+  .missing { display: grid; gap: 1.4rem; }
+  .missing__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: .8rem; }
+  .missing__list li { display: flex; gap: .9rem; align-items: baseline; padding: 1rem 1.1rem; border-radius: 14px; border: 1px dashed var(--line-strong); }
+  .missing__list span { font-size: var(--fs-xs); color: var(--navy); font-weight: 500; }
+  @media (max-width: 860px) {
+    .about { grid-template-columns: 1fr; }
+    .about__mark { position: static; }
+    .facts div { grid-template-columns: 1fr; gap: .2rem; }
+  }
+</style>

@@ -1,0 +1,22 @@
+---
+// Root: send visitors to the Arabic site (default) or English based on browser language.
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مؤسسة الروضان للأثاث | Al-Rawdan Furniture</title>
+  <meta name="robots" content="noindex" />
+  <meta http-equiv="refresh" content={`0; url=${base}/ar/`} />
+  <script is:inline define:vars={{ base }}>
+    var l = (navigator.languages || [navigator.language || 'ar']).join(',').toLowerCase();
+    location.replace(base + (/^ar|,ar/.test(l) || !/^en/.test(l) ? '/ar/' : '/en/'));
+  </script>
+  <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#053a6e;color:#f3efe6;font-family:system-ui,sans-serif}a{color:inherit}</style>
+</head>
+<body>
+  <p><a href={`${base}/ar/`}>العربية</a> · <a href={`${base}/en/`}>English</a></p>
+</body>
+</html>

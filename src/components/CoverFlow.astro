@@ -1,0 +1,58 @@
+---
+import Media from './Media.astro';
+import Icon from './Icon.astro';
+import { catBySlug, type Product } from '../lib/catalog';
+import { href, t, type Lang } from '../lib/i18n';
+interface Props { items: Product[]; lang: Lang; label: string }
+const { items, lang, label } = Astro.props;
+const d = t[lang];
+---
+<div class="cf" data-coverflow role="region" aria-roledescription={lang === 'ar' ? 'عرض دوّار' : 'carousel'} aria-label={label}>
+  <div class="cf__viewport" tabindex="0" data-cf-viewport aria-label={d.featured.hint}>
+    <ul class="cf__track">
+      {items.map((p, i) => (
+        <li class="cf__item" data-cf-item aria-roledescription={lang === 'ar' ? 'شريحة' : 'slide'} aria-label={`${i + 1} / ${items.length}`}
+          data-name={p.name[lang]} data-cat={catBySlug(p.cat).name[lang]} data-href={href(lang, `products/${p.id}`)}>
+          <a href={href(lang, `products/${p.id}`)} class="cf__card" draggable="false" data-vt-link>
+            <Media file={p.images[0]} alt={p.name[lang]} sizes="(min-width: 900px) 30vw, 66vw" widths={[320, 520, 760]} imgAttrs={{ draggable: 'false', 'data-vt-img': '' }} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="cf__bar wrap">
+    <button class="cf__btn" type="button" data-cf-prev aria-label={d.featured.prev}><Icon name="arrow" /></button>
+    <div class="cf__cap" aria-live="polite">
+      <a class="cf__name display link-u" data-cf-name href={href(lang, `products/${items[0].id}`)}>{items[0].name[lang]}</a>
+      <span class="cf__meta"><span data-cf-cat>{catBySlug(items[0].cat).name[lang]}</span> · <span class="ltr-num" data-cf-count>1 / {items.length}</span></span>
+    </div>
+    <button class="cf__btn" type="button" data-cf-next aria-label={d.featured.next}><Icon name="arrow" /></button>
+  </div>
+</div>
+
+<style>
+  .cf { position: relative; }
+  .cf__viewport { position: relative; overflow-x: auto; scroll-snap-type: x mandatory; padding-block: 1rem 2rem; outline-offset: -4px; }
+  .cf__track { display: flex; gap: 1rem; padding-inline: var(--gutter); }
+  .cf__item { flex: 0 0 min(66vw, 380px); scroll-snap-align: center; }
+  .cf__card { display: block; aspect-ratio: 4 / 5; border-radius: 22px; overflow: hidden; background: var(--stage); box-shadow: 0 30px 60px -40px rgb(2 26 51 / .45); -webkit-user-drag: none; }
+  .cf__card :global(.media) { inline-size: 100%; block-size: 100%; padding: 8%; background: transparent; }
+
+  /* Enhanced 3D cover flow once JS takes over */
+  .cf.is-ready .cf__viewport { overflow: hidden; scroll-snap-type: none; block-size: clamp(360px, 52vw, 560px); perspective: 1400px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+  .cf.is-ready .cf__viewport[data-pointer-active] { cursor: grabbing; }
+  .cf.is-ready .cf__track { position: absolute; inset: 0; display: block; padding: 0; transform-style: preserve-3d; }
+  .cf.is-ready .cf__item { position: absolute; inset-inline-start: 50%; top: 50%; inline-size: clamp(230px, 28vw, 400px); margin-inline-start: calc(clamp(230px, 28vw, 400px) / -2); translate: 0 -50%; will-change: transform, opacity; backface-visibility: hidden; }
+  .cf.is-ready .cf__item:not([data-active]) .cf__card { pointer-events: none; }
+
+  .cf__bar { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.2rem; margin-top: .5rem; }
+  .cf__cap { text-align: center; display: grid; gap: .2rem; min-width: 0; }
+  .cf__name { font-size: var(--fs-xl); justify-self: center; }
+  .cf__meta { font-size: var(--fs-sm); color: var(--ink-2); }
+  .cf__btn { inline-size: 54px; block-size: 54px; border-radius: 50%; border: 1px solid var(--line-strong); background: transparent; display: grid; place-items: center; transition: background .25s, color .25s, scale .35s var(--spring); }
+  .cf__btn:hover { background: var(--ink); color: var(--paper); }
+  .cf__btn:active { scale: .88; }
+  [data-cf-prev] :global(svg) { transform: scaleX(-1); }
+  [dir='rtl'] [data-cf-prev] :global(svg) { transform: none; }
+  [dir='rtl'] [data-cf-next] :global(svg) { transform: scaleX(-1); }
+</style>

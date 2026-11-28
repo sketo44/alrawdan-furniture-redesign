@@ -1,0 +1,34 @@
+---
+// Responsive image with a skeleton shimmer until loaded. Images are never cropped or distorted
+// unless fit="cover" is asked for on a frame that matches the image's own aspect ratio.
+import { Image } from 'astro:assets';
+import { img } from '../lib/catalog';
+
+interface Props {
+  file: string;
+  alt: string;
+  sizes?: string;
+  widths?: number[];
+  fit?: 'contain' | 'cover';
+  class?: string;
+  eager?: boolean;
+  imgAttrs?: Record<string, string>;
+}
+const { file, alt, sizes = '(min-width: 900px) 25vw, 50vw', widths = [320, 560, 900], fit = 'contain', class: cls = '', eager = false, imgAttrs = {} } = Astro.props;
+const meta = img(file);
+const w = [...new Set(widths.map(x => Math.min(x, meta.width)))];
+---
+<div class:list={['media', `media--${fit}`, cls]} data-media>
+  <Image
+    src={meta}
+    alt={alt}
+    widths={w}
+    sizes={sizes}
+    format="webp"
+    quality={80}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : 'auto'}
+    decoding="async"
+    {...imgAttrs}
+  />
+</div>

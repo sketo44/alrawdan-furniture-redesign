@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../lib/catalog';
+import { t, href, langs, type Lang } from '../../lib/i18n';
+export function getStaticPaths() { return langs.map(lang => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const d = t[lang];
+const blocks = [
+  [d.footer.terms, site.terms[lang]],
+  [d.footer.privacy, site.privacy[lang]],
+  ...(lang === 'ar' ? [['معلومات الشحن والتوصيل', site.delivery.ar]] : [['Delivery information', 'Once your order is complete, our representative will contact you to arrange shipping or to reserve the goods for pick-up from one of our branches. (Translated from the Arabic page; the English page on the current site has no text.)']]),
+];
+---
+<Base lang={lang} path="terms" title={d.footer.terms}>
+  <header class="phead wrap">
+    <ol class="crumbs"><li><a href={href(lang)}>{d.nav.home}</a></li><li aria-current="page">{d.footer.terms}</li></ol>
+    <h1 class="display h-1">{d.footer.terms}</h1>
+    <p class="lead">{lang === 'ar' ? 'النصوص منقولة كما هي من الموقع الحالي.' : 'Texts reproduced from the current website.'}</p>
+  </header>
+  <div class="wrap section legal">
+    {blocks.map(([h, txt]) => (
+      <section>
+        <h2 class="display h-3">{h}</h2>
+        {txt.split('\n').map(l => <p>{l}</p>)}
+      </section>
+    ))}
+  </div>
+</Base>
+<style>
+  .legal { display: grid; gap: 3rem; max-width: 760px; }
+  .legal section { display: grid; gap: .8rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+</style>

@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { getImage } from 'astro:assets';
+import { products, catBySlug, img } from '../../lib/catalog';
+import { t, href, langs, type Lang } from '../../lib/i18n';
+export function getStaticPaths() { return langs.map(lang => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const d = t[lang];
+const q = d.quote;
+const lite: Record<number, { name: string; cat: string; href: string; thumb: string }> = {};
+for (const p of products) {
+  const thumb = await getImage({ src: img(p.images[0]), width: 192, format: 'webp', quality: 75 });
+  lite[p.id] = { name: p.name[lang], cat: catBySlug(p.cat).name[lang], href: href(lang, `products/${p.id}`), thumb: thumb.src };
+}
+---
+<Base lang={lang} page="quote" path="quote" title={q.title}>
+  <header class="phead wrap">
+    <ol class="crumbs"><li><a href={href(lang)}>{d.nav.home}</a></li><li aria-current="page">{q.title}</li></ol>
+    <h1 class="display h-1" data-split>{q.title}</h1>
+    <p class="lead" data-reveal>{q.lead}</p>
+  </header>
+  <div class="wrap section qwrap" data-quote>
+    <section class="qlist" aria-labelledby="ql">
+      <h2 id="ql" class="kicker"><span class="ltr-num" data-qtotal>0</span>&nbsp;{q.items}</h2>
+      <ul class="qrows" data-qlist hidden></ul>
+      <div class="qempty" data-qempty>
+        <p class="display h-3">{q.empty}</p>
+        <a class="btn" href={href(lang, 'products')} data-magnetic>{q.browse}<Icon name="arrow" class="arrow" /></a>
+      </div>
+    </section>
+
+    <section class="qform" aria-labelledby="qf">
+      <form data-quote-form data-success="quote-ok" aria-labelledby="qf">
+        <h2 id="qf" class="display h-3">{q.form}</h2>
+        <p class="notice">{d.proto}</p>
+        <div class="form-grid">
+          <div class="field full"><label for="f-name">{q.name}</label><input id="f-name" name="name" required autocomplete="name" /><span class="field__err" aria-live="polite"></span></div>
+          <div class="field"><label for="f-phone">{q.phone}</label><input id="f-phone" name="phone" type="tel" required inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05XXXXXXXX" /><span class="field__err" aria-live="polite"></span></div>
+          <div class="field"><label for="f-email">{q.email}</label><input id="f-email" name="email" type="email" autocomplete="email" dir="ltr" /><span class="field__err" aria-live="polite"></span></div>
+          <div class="field"><label for="f-company">{q.company}</label><input id="f-company" name="company" autocomplete="organization" /><span class="field__err"></span></div>
+          <div class="field"><label for="f-city">{q.city}</label><input id="f-city" name="city" required autocomplete="address-level2" /><span class="field__err" aria-live="polite"></span></div>
+          <div class="field full"><label for="f-notes">{q.notes}</label><textarea id="f-notes" name="notes"></textarea><span class="field__err"></span></div>
+        </div>
+        <button class="btn send" type="submit" data-send data-label={q.send} data-sent-label={q.sent} data-magnetic>
+          <span class="send-plane" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M17.5 2.5 9 11M17.5 2.5l-5 15-3.5-6.5L2.5 7.5l15-5Z"/></svg></span>
+          <span data-send-label>{q.send}</span>
+        </button>
+      </form>
+      <div class="qok" id="quote-ok" hidden tabindex="-1" role="status">
+        <p class="kicker">{q.sent}</p>
+        <h2 class="display h-2">{q.summary}</h2>
+        <p class="muted" data-qwho></p>
+        <ul class="qsum" data-qsummary></ul>
+        <p class="notice">{q.demo}</p>
+        <button type="button" class="btn btn--ghost" data-again>{q.again}</button>
+      </div>
+    </section>
+  </div>
+  <script type="application/json" id="catalog-lite" set:html={JSON.stringify(lite)} />
+</Base>
+
+<style>
+  .qwrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; padding-top: 3rem; }
+  .qrows { display: grid; margin-top: 1rem; border-top: 1px solid var(--line); }
+  .qrows[hidden], .qempty[hidden] { display: none; }
+  :global(.qrow) { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto auto; align-items: center; gap: 1rem; padding-block: 1rem; border-bottom: 1px solid var(--line); overflow: hidden; }
+  :global(.qrow__img) { inline-size: 84px; block-size: 84px; border-radius: 14px; background: var(--stage); padding: 6px; display: block; }
+  :global(.qrow__img img) { inline-size: 100%; block-size: 100%; object-fit: contain; }
+  :global(.qrow__txt) { display: grid; gap: .15rem; min-width: 0; font-size: var(--fs-sm); }
+  :global(.qrow__name) { font-weight: 500; font-size: var(--fs-md); }
+  :global(.qrow__name:hover) { text-decoration: underline; }
+  :global(.qrow__rm) { background: none; border: 0; color: var(--ink-2); font-size: var(--fs-xs); text-decoration: underline; padding: .6rem .3rem; }
+  :global(.qrow__rm:hover) { color: #b4040b; }
+  .qempty { display: grid; justify-items: start; gap: 1.4rem; padding-block: 2rem; }
+  .qform { position: sticky; top: calc(var(--header-offset, 76px) + 1rem); padding: clamp(1.2rem, 3vw, 2.2rem); border-radius: 24px; background: var(--stage); border: 1px solid var(--line); }
+  .qform form { display: grid; gap: 1.3rem; }
+  .qok { display: grid; gap: 1rem; justify-items: start; outline: none; }
+  .qsum { inline-size: 100%; display: grid; border-top: 1px solid var(--line); }
+  .qsum :global(li) { display: flex; justify-content: space-between; gap: 1rem; padding-block: .6rem; border-bottom: 1px solid var(--line); }
+  @media (max-width: 960px) {
+    .qwrap { grid-template-columns: 1fr; }
+    .qform { position: static; }
+  }
+  @media (max-width: 560px) {
+    :global(.qrow) { grid-template-columns: 64px minmax(0, 1fr); }
+    :global(.qrow__img) { inline-size: 64px; block-size: 64px; }
+    :global(.qrow .stepper) { grid-column: 1 / 2; grid-column: 2; justify-self: start; }
+    :global(.qrow__rm) { grid-column: 2; justify-self: start; padding: 0; }
+  }
+</style>

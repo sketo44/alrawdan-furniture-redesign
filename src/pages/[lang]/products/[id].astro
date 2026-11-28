@@ -1,0 +1,138 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Media from '../../../components/Media.astro';
+import Icon from '../../../components/Icon.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import { products, catBySlug, inCat, type Product } from '../../../lib/catalog';
+import { t, href, langs, type Lang } from '../../../lib/i18n';
+
+export function getStaticPaths() {
+  return langs.flatMap(lang => products.map(p => ({ params: { lang, id: String(p.id) }, props: { p } })));
+}
+const lang = Astro.params.lang as Lang;
+const { p } = Astro.props as { p: Product };
+const d = t[lang];
+const cat = catBySlug(p.cat);
+const name = p.name[lang];
+const desc = p.desc[lang];
+const related = inCat(p.cat).filter(x => x.id !== p.id).slice(0, 4);
+const catHref = cat.group === 'chairs' || cat.slug === cat.group ? href(lang, `categories/${cat.slug}`) : href(lang, `categories/${cat.slug}`);
+---
+<Base lang={lang} page="products" path={`products/${p.id}`} title={name} description={`${name} — ${cat.name[lang]}`}>
+  <div class="wrap pd" data-product>
+    <ol class="crumbs pd__crumbs">
+      <li><a href={href(lang)}>{d.nav.home}</a></li>
+      <li><a href={href(lang, 'products')}>{d.products.title}</a></li>
+      <li><a href={catHref}>{cat.name[lang]}</a></li>
+      <li aria-current="page">{name}</li>
+    </ol>
+    <div class="pd__grid">
+      <section class="gal" data-gallery aria-roledescription={lang === 'ar' ? 'معرض' : 'gallery'} aria-label={d.product.gallery} tabindex="0">
+        <div class="gal__vp">
+          <ul class="gal__track" data-g-track>
+            {p.images.map((f, i) => (
+              <li class="gal__slide" data-g-slide aria-label={`${d.product.photo} ${i + 1} ${d.product.of} ${p.images.length}`}>
+                <Media file={f} alt={i === 0 ? name : `${name} — ${d.product.photo} ${i + 1}`} eager={i === 0} sizes="(min-width: 960px) 52vw, 100vw" widths={[480, 760, 1100]}
+                  imgAttrs={i === 0 ? { style: 'view-transition-name: product-hero', draggable: 'false' } : { draggable: 'false' }} />
+              </li>
+            ))}
+          </ul>
+        </div>
+        {p.images.length > 1 && (
+          <div class="gal__foot">
+            <div class="gal__thumbs">
+              {p.images.map((f, i) => (
+                <button type="button" class="gal__thumb" data-g-thumb aria-label={`${d.product.photo} ${i + 1}`} aria-current={i === 0 ? 'true' : 'false'}>
+                  <Media file={f} alt="" sizes="80px" widths={[160]} />
+                </button>
+              ))}
+            </div>
+            <span class="gal__count ltr-num" data-g-count>1 / {p.images.length}</span>
+          </div>
+        )}
+      </section>
+
+      <section class="info" aria-labelledby="pname">
+        <p class="kicker">{cat.name[lang]}</p>
+        <h1 id="pname" class="display h-2">{name}</h1>
+        <dl class="facts">
+          <div><dt>{d.product.ref}</dt><dd class="ltr-num">#{p.id}</dd></div>
+          <div><dt>{d.product.category}</dt><dd><a class="link-u" href={catHref}>{cat.name[lang]}</a></dd></div>
+          <div><dt>{d.product.availability}</dt><dd><span class:list={['badge', p.avail === 'days' && 'badge--days']}>{p.avail === 'days' ? d.product.days : d.product.stock}</span></dd></div>
+        </dl>
+        <div class="details">
+          <h2 class="kicker">{d.product.details}</h2>
+          {desc.length ? <ul class="details__list">{desc.map(l => <li>{l}</li>)}</ul> : <p class="muted">{d.product.noDetails}</p>}
+        </div>
+        <div class="buy">
+          <div>
+            <span class="buy__label" id="qty-label">{d.product.qty}</span>
+            <div class="stepper" data-stepper id="pd-qty">
+              <button class="step" type="button" data-step="-1" aria-label={d.product.decrease}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9"/></svg></button>
+              <div class="reels" role="spinbutton" tabindex="0" aria-labelledby="qty-label" aria-valuemin="1" aria-valuemax="99" aria-valuenow="1">
+                <span class="reel" aria-hidden="true"><span class="strip"><span>0</span></span></span>
+                <span class="reel" aria-hidden="true"><span class="strip"><span>1</span></span></span>
+              </div>
+              <button class="step" type="button" data-step="1" aria-label={d.product.increase}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8h9M8 3.5v9"/></svg></button>
+            </div>
+          </div>
+          <button class="btn buy__add" type="button" data-add={p.id} data-name={name} data-qty-from="#pd-qty .reels" data-magnetic>
+            <Icon name="plus" />{d.product.add}
+          </button>
+        </div>
+        <p class="muted small">{d.product.priceNote}</p>
+      </section>
+    </div>
+
+    {related.length > 0 && (
+      <section class="section related" aria-labelledby="rel">
+        <h2 id="rel" class="display h-2" data-split>{d.product.related}</h2>
+        <div class="pgrid">{related.map(r => <ProductCard p={r} lang={lang} />)}</div>
+      </section>
+    )}
+  </div>
+</Base>
+
+<style>
+  .pd { padding-top: 1.5rem; }
+  .pd__crumbs { margin-bottom: 1.5rem; }
+  .pd__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 5rem); align-items: start; }
+  .gal { position: sticky; top: calc(var(--header-offset, 76px) + 1rem); outline-offset: 4px; border-radius: var(--radius-lg); }
+  .gal__vp { overflow: hidden; border-radius: 22px; background: var(--stage); aspect-ratio: 1; touch-action: pan-y; }
+  .gal__track { display: flex; block-size: 100%; }
+  .gal__slide { flex: 0 0 100%; block-size: 100%; padding: 6%; }
+  .gal__slide :global(.media) { inline-size: 100%; block-size: 100%; background: transparent; }
+  :global(html:not(.js)) .gal__vp, .gal:not(.is-ready) .gal__vp { overflow-x: auto; scroll-snap-type: x mandatory; }
+  .gal:not(.is-ready) .gal__slide { scroll-snap-align: center; }
+  .gal.is-ready .gal__vp { cursor: grab; user-select: none; -webkit-user-select: none; }
+  .gal.is-ready .gal__track { will-change: transform; }
+  .gal__foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .8rem; }
+  .gal__thumbs { display: flex; gap: .5rem; }
+  .gal__thumb { inline-size: 68px; block-size: 68px; padding: 6px; border-radius: 12px; border: 1px solid var(--line); background: var(--stage); transition: border-color .25s, scale .3s var(--spring); }
+  .gal__thumb :global(.media) { inline-size: 100%; block-size: 100%; }
+  .gal__thumb[aria-current='true'] { border-color: var(--navy); box-shadow: 0 0 0 1px var(--navy); }
+  .gal__thumb:active { scale: .92; }
+  .gal__count { font-size: var(--fs-sm); color: var(--ink-2); }
+
+  .info { display: grid; gap: 1.6rem; padding-top: 1rem; }
+  .info h1 { margin-top: -.6rem; }
+  .facts { display: grid; margin: 0; border-top: 1px solid var(--line); }
+  .facts > div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .85rem; border-bottom: 1px solid var(--line); }
+  .facts dt { color: var(--ink-2); font-size: var(--fs-sm); }
+  .facts dd { margin: 0; font-weight: 500; }
+  .details { display: grid; gap: .8rem; }
+  .details__list { display: grid; gap: .45rem; }
+  .details__list li { display: flex; gap: .7rem; align-items: baseline; }
+  .details__list li::before { content: ''; inline-size: 6px; block-size: 6px; background: var(--red); transform: rotate(45deg) translateY(-2px); flex: none; }
+  .buy { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; padding: 1.2rem; border-radius: 20px; background: var(--paper-2); }
+  .buy > div { display: grid; gap: .4rem; }
+  .buy__label { font-size: var(--fs-xs); color: var(--ink-2); }
+  .buy__add { flex: 1; min-inline-size: 220px; }
+  .small { font-size: var(--fs-xs); }
+  .related { padding-bottom: 2rem; }
+  .related h2 { margin-bottom: 2rem; }
+  @media (max-width: 900px) {
+    .pd__grid { grid-template-columns: 1fr; }
+    .gal { position: static; }
+  }
+</style>

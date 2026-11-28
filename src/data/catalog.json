@@ -1,0 +1,1734 @@
+{
+ "site": {
+  "name": {
+   "ar": "مؤسسة محمد عبد الله محمد الروضان للأثاث",
+   "en": "Mohammed Abdullah Al-Rawdan Furniture Est."
+  },
+  "short": {
+   "ar": "مؤسسة الروضان للأثاث",
+   "en": "Al-Rawdan Furniture"
+  },
+  "slogan": {
+   "ar": "التميز شعارنا",
+   "en": "Excellence is our motto"
+  },
+  "address": {
+   "ar": [
+    "طريق الملك عبد العزيز - خلف شركة الزاهد للمعدات الثقيلة",
+    "بريدة - القصيم - المملكة العربية السعودية"
+   ],
+   "en": [
+    "King Abdul Aziz Road - Behind Al Zahid Heavy Equipment Company",
+    "Buraidah - Qassim - Saudi Arabia"
+   ]
+  },
+  "phones": [
+   {
+    "role": "sales",
+    "number": "+966569822562",
+    "display": "0569822562"
+   },
+   {
+    "role": "gm",
+    "number": "+966503981815",
+    "display": "0503981815"
+   },
+   {
+    "role": "mobile",
+    "number": "+966568799384",
+    "display": "0568799384"
+   }
+  ],
+  "fax": "00966503981815",
+  "email": "sales@alrawdan-furniture.com",
+  "hours": {
+   "ar": [
+    "من 8 صباحاً إلى 1 مساءً",
+    "من 4 مساءً إلى 10 مساءً"
+   ],
+   "en": [
+    "8:00 AM – 1:00 PM",
+    "4:00 PM – 10:00 PM"
+   ]
+  },
+  "catalogPdf": "https://www.alrawdan-furniture.com/catlog.pdf",
+  "catalogPdfMB": 40,
+  "terms": {
+   "ar": "يمكنك عزيزى العميل الدخول على الموقع والتسجيل به كعميل لدينا\nكما يمكنك طلب المنتجات الكترونيا والدفع بأحد الطرق المناسبة لك\nجميع المنتجات مضمونة ضد عيوب الصناعه",
+   "en": "Dear Customer, you can login and sign up as our customer\nYou can also order products electronically and pay in a way that suits you\nAll products are guaranteed against industrial defects"
+  },
+  "privacy": {
+   "ar": "اعلم عزيزى العميل ان كافة بياناتك التى سوف تقوم بتسجيلها سواء اسمك او عنوانك او رقم جوالك او بريدك الالكترونى هى معلومات سرية ولن يتم افشاؤها او مشاركتها مع اى احد وانما هى معلومات فقط لكى تسهل علينا عملية التواصل معك",
+   "en": "Dear Customer, all of your data, including your name, address, mobile number or email, is confidential and will not be disclosed or shared with anyone. It is only information so that we can communicate with you."
+  },
+  "delivery": {
+   "ar": "فقط عزيزى العميل عند اكمال طلبك سوف يقوم مندوبنا بالتواصل معك وترتيب طريقة شحن البضاعة اليك او حجزها لك لاستلامها من احد فروعنا"
+  },
+  "logo": "8153abc87406.jpg",
+  "heroSlide": "e66ea73a8379.jpg"
+ },
+ "categories": [
+  {
+   "slug": "desks",
+   "path": "20",
+   "group": "desks",
+   "name": {
+    "ar": "المكاتب",
+    "en": "Office Desks"
+   },
+   "banner": "c9f1375bcd23.jpg",
+   "count": 9
+  },
+  {
+   "slug": "manager-chairs",
+   "path": "57_60",
+   "group": "chairs",
+   "name": {
+    "ar": "كراسى المديرين",
+    "en": "Manager Chairs"
+   },
+   "banner": "139267697f7e.jpg",
+   "count": 19
+  },
+  {
+   "slug": "staff-chairs",
+   "path": "57_61",
+   "group": "chairs",
+   "name": {
+    "ar": "كراسى الموظفين",
+    "en": "Staff Chairs"
+   },
+   "banner": null,
+   "count": 19
+  },
+  {
+   "slug": "visitor-chairs",
+   "path": "57_62",
+   "group": "chairs",
+   "name": {
+    "ar": "كراسى الزوار",
+    "en": "Visitor Chairs"
+   },
+   "banner": null,
+   "count": 17
+  },
+  {
+   "slug": "lecture-chairs",
+   "path": "57_64",
+   "group": "chairs",
+   "name": {
+    "ar": "كراسى المحاضرات",
+    "en": "Student Chairs"
+   },
+   "banner": null,
+   "count": 1
+  },
+  {
+   "slug": "lab-chairs",
+   "path": "57_65",
+   "group": "chairs",
+   "name": {
+    "ar": "كراسى معمل",
+    "en": "Laboratory Chairs"
+   },
+   "banner": null,
+   "count": 5
+  },
+  {
+   "slug": "waiting-chairs",
+   "path": "57_66",
+   "group": "chairs",
+   "name": {
+    "ar": "كراسى انتظار",
+    "en": "Waiting Chairs"
+   },
+   "banner": null,
+   "count": 4
+  },
+  {
+   "slug": "meeting-tables",
+   "path": "18",
+   "group": "tables",
+   "name": {
+    "ar": "طاولات الاجتماعات",
+    "en": "Meeting Tables"
+   },
+   "banner": null,
+   "count": 3
+  },
+  {
+   "slug": "sofa-sets",
+   "path": "34",
+   "group": "sofas",
+   "name": {
+    "ar": "اطقم الكنبات",
+    "en": "Sofa Sets"
+   },
+   "banner": "089b9c967a69.jpg",
+   "count": 3
+  },
+  {
+   "slug": "workstations",
+   "path": "25",
+   "group": "workstations",
+   "name": {
+    "ar": "وحدات العمل",
+    "en": "Workstations"
+   },
+   "banner": "9b3007e08484.jpg",
+   "count": 4
+  },
+  {
+   "slug": "theater-chairs",
+   "path": "63",
+   "group": "theater",
+   "name": {
+    "ar": "كراسى مسرح",
+    "en": "Theater Chairs"
+   },
+   "banner": "81c14e41c185.jpg",
+   "count": 4
+  }
+ ],
+ "products": [
+  {
+   "id": 72,
+   "cat": "desks",
+   "name": {
+    "ar": "مكتب مدير مودرن",
+    "en": "Modern Office for managers"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "days",
+   "images": [
+    "8ed8e408d26a.jpg"
+   ],
+   "featured": true
+  },
+  {
+   "id": 73,
+   "cat": "desks",
+   "name": {
+    "ar": "مكتب مدير مودرن",
+    "en": "Modern Office for managers"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "01de5ab06b25.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 74,
+   "cat": "desks",
+   "name": {
+    "ar": "مكتب مدير مودرن",
+    "en": "Modern Office for managers"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "d88b569cda19.jpg",
+    "3f32785a14d5.jpg"
+   ],
+   "featured": true
+  },
+  {
+   "id": 53,
+   "cat": "desks",
+   "name": {
+    "ar": "مكتب مودرن ميلامين",
+    "en": "Modern Melamine Office"
+   },
+   "desc": {
+    "ar": [
+     "مقاس المكتب 140 سم , 160 سم , 180 سم"
+    ],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "4a7206972ad0.jpg"
+   ],
+   "featured": true
+  },
+  {
+   "id": 54,
+   "cat": "desks",
+   "name": {
+    "ar": "مكتب مودرن ميلامين",
+    "en": "Modern Melamine Office"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "f72c3fb5a0ad.jpg"
+   ],
+   "featured": true
+  },
+  {
+   "id": 55,
+   "cat": "desks",
+   "name": {
+    "ar": "مكتب مودرن ميلامين",
+    "en": "Modern Melamine Office"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "0d9887568d7b.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 70,
+   "cat": "desks",
+   "name": {
+    "ar": "مكتب مودرن ميلامين مقاسات متعددة",
+    "en": "Modern Melamine Office Multiple Sizes"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "58d4f3635be0.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 71,
+   "cat": "desks",
+   "name": {
+    "ar": "مكتب موظف مودرن",
+    "en": "Modern Melamine Office Multiple Sizes"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "ca2bc65c2713.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 69,
+   "cat": "desks",
+   "name": {
+    "ar": "مكتب موظفين مقاسات متعددة",
+    "en": "Office employee multiple sizes"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "2f2d0d3b39c7.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 56,
+   "cat": "manager-chairs",
+   "name": {
+    "ar": "كرسى دوار شبك ظهر عالى kory",
+    "en": "Swivel chair high back"
+   },
+   "desc": {
+    "ar": [],
+    "en": [
+     "Made in Korea"
+    ]
+   },
+   "avail": "stock",
+   "images": [
+    "37a76c5fe364.jpg",
+    "6afcd359a2a4.jpg"
+   ],
+   "featured": true
+  },
+  {
+   "id": 51,
+   "cat": "manager-chairs",
+   "name": {
+    "ar": "كرسى دوار شبك ظهر عالى xmesh",
+    "en": "Swivel chair high back"
+   },
+   "desc": {
+    "ar": [
+     "كرسى دوار ظهر عالى شبك طبى",
+     "ذو حركة ميكانيكية",
+     "الظهر به 4 حركات لراحة العميل",
+     "صناعة وطنية",
+     "ضمان سنة ضد عيوب الصناعة"
+    ],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "6dea669997a3.jpg",
+    "90f2b46ff65d.jpg",
+    "1705a7c77a83.jpg",
+    "00ac88a1ded5.jpg"
+   ],
+   "featured": true
+  },
+  {
+   "id": 77,
+   "cat": "manager-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر شبك mesh",
+    "en": "Swivel chair high back"
+   },
+   "desc": {
+    "ar": [
+     "كرسى دوار للمديرين"
+    ],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "81f00c44cd10.jpg",
+    "dc3c129fccd8.jpg",
+    "69e9d4a16394.jpg"
+   ],
+   "featured": true
+  },
+  {
+   "id": 135,
+   "cat": "manager-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر عالى",
+    "en": "Swivel chair high back"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "280d413d9e52.jpg",
+    "3ab1ca4fd2c0.jpg",
+    "af975d31c100.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 90,
+   "cat": "manager-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر عالى",
+    "en": "Swivel chair high back"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "bfce019da5e1.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 91,
+   "cat": "manager-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر عالى",
+    "en": "Swivel chair high back"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "1f484b9ead1e.png"
+   ],
+   "featured": false
+  },
+  {
+   "id": 88,
+   "cat": "manager-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر عالى",
+    "en": "Swivel chair high back"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "c1c4c8ce3e8e.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 92,
+   "cat": "manager-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر عالى",
+    "en": "Swivel chair high back"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "094ac2693267.png",
+    "e53ea8a1e601.png",
+    "dfcccd9ccdbd.png"
+   ],
+   "featured": false
+  },
+  {
+   "id": 87,
+   "cat": "manager-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر عالى",
+    "en": "Swivel chair high back"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "f6017b94b427.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 89,
+   "cat": "manager-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر عالى kory.",
+    "en": "Swivel chair high back"
+   },
+   "desc": {
+    "ar": [
+     "كرسى دوار ظهر عالى"
+    ],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "eba95f200bc6.jpg"
+   ],
+   "featured": true
+  },
+  {
+   "id": 85,
+   "cat": "manager-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر عالى شبك",
+    "en": "Swivel chair high back"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "954ee36935f3.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 86,
+   "cat": "manager-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر عالى شبك",
+    "en": "Swivel chair high back"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "26aaf8b5433c.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 75,
+   "cat": "manager-chairs",
+   "name": {
+    "ar": "كرسى دوار للمديرين",
+    "en": "High back rotary chair for managers"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "2fe275ade76f.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 83,
+   "cat": "manager-chairs",
+   "name": {
+    "ar": "كرسى دوار للمديرين",
+    "en": "High back rotary chair for managers"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "8b0c39f1f8b3.jpg",
+    "d0efc013083f.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 84,
+   "cat": "manager-chairs",
+   "name": {
+    "ar": "كرسى دوار للمديرين",
+    "en": "High back rotary chair for managers"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "7964f0068590.jpg",
+    "c1c4c8ce3e8e.jpg",
+    "76be6c1c12d6.jpg",
+    "52ed86d6e9e9.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 79,
+   "cat": "manager-chairs",
+   "name": {
+    "ar": "كرسى دوار للمديرين",
+    "en": "High back rotary chair for managers"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "1a319e9bf160.jpg",
+    "04547208d27e.jpg",
+    "8d4d2773291b.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 80,
+   "cat": "manager-chairs",
+   "name": {
+    "ar": "كرسى دوار للمديرين",
+    "en": "High back rotary chair for managers"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "2ecbd5269964.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 81,
+   "cat": "manager-chairs",
+   "name": {
+    "ar": "كرسى دوار للمديرين",
+    "en": "High back rotary chair for managers"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "07f07a971b3f.jpg",
+    "044ad18540d7.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 82,
+   "cat": "manager-chairs",
+   "name": {
+    "ar": "كرسى دوار للمديرين",
+    "en": "High back rotary chair for managers"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "964faa2aa50e.jpg",
+    "8793d3f24bc4.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 76,
+   "cat": "staff-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر شبك بدون مسند للرأس",
+    "en": "Swivel chair with backrests without headrest"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "1705a7c77a83.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 78,
+   "cat": "staff-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر شبك بدون مسند للرأس",
+    "en": "Swivel chair with backrests without headrest"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "dc3c129fccd8.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 100,
+   "cat": "staff-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر قصير",
+    "en": "Swivel chair low back"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "38478bcb331d.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 106,
+   "cat": "staff-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر قصير",
+    "en": "Swivel chair low back"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "8cd7020cf8c6.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 101,
+   "cat": "staff-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر قصير",
+    "en": "Swivel chair low back"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "223b61f27b50.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 107,
+   "cat": "staff-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر قصير",
+    "en": "Swivel chair low back"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "b1f2cfca69fa.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 102,
+   "cat": "staff-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر قصير",
+    "en": "Swivel chair low back"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "c28980af0a1f.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 103,
+   "cat": "staff-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر قصير",
+    "en": "Swivel chair low back"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "c551991447b1.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 96,
+   "cat": "staff-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر قصير شبك",
+    "en": "Swivel chair low back"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "4c9d29533ec4.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 97,
+   "cat": "staff-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر قصير شبك",
+    "en": "Swivel chair low back"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "e078f004e72d.jpg",
+    "fa94af9848a1.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 98,
+   "cat": "staff-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر قصير شبك",
+    "en": "Swivel chair low back"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "04547208d27e.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 99,
+   "cat": "staff-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر قصير شبك",
+    "en": "Swivel chair low back"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "b898bf6a3f29.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 57,
+   "cat": "staff-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر قصير كورى",
+    "en": "Swivel chair low back"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "71794a5edbad.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 94,
+   "cat": "staff-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر وسط",
+    "en": "Swivel chair low back"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "e53ea8a1e601.png"
+   ],
+   "featured": false
+  },
+  {
+   "id": 95,
+   "cat": "staff-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر وسط",
+    "en": "Swivel chair low back"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "89c2c756ccdd.png"
+   ],
+   "featured": false
+  },
+  {
+   "id": 93,
+   "cat": "staff-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر وسط",
+    "en": "Swivel chair low back"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "c24148d4d2b0.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 104,
+   "cat": "staff-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر وسط جلد",
+    "en": "Swivel chair low back"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "280d413d9e52.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 105,
+   "cat": "staff-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر وسط شبك",
+    "en": "Swivel chair low back"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "79cca1b8d6c6.jpg",
+    "351f5b1d2b54.jpg",
+    "f209aff334cd.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 58,
+   "cat": "staff-chairs",
+   "name": {
+    "ar": "كرسى دوار ظهر وسط كورى",
+    "en": "Swivel chair low back"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "days",
+   "images": [
+    "76be6c1c12d6.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 113,
+   "cat": "visitor-chairs",
+   "name": {
+    "ar": "كرسى انتظار ثابت",
+    "en": "Stable waiting chair"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "8d4d2773291b.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 124,
+   "cat": "visitor-chairs",
+   "name": {
+    "ar": "كرسى انتظار ثابت",
+    "en": "Stable waiting chair"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "af975d31c100.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 108,
+   "cat": "visitor-chairs",
+   "name": {
+    "ar": "كرسى انتظار ثابت",
+    "en": "Stable waiting chair"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "1d8f4225d8a7.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 119,
+   "cat": "visitor-chairs",
+   "name": {
+    "ar": "كرسى انتظار ثابت",
+    "en": "Stable waiting chair"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "69e9d4a16394.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 114,
+   "cat": "visitor-chairs",
+   "name": {
+    "ar": "كرسى انتظار ثابت",
+    "en": "Stable waiting chair"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "a0f0a314852d.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 109,
+   "cat": "visitor-chairs",
+   "name": {
+    "ar": "كرسى انتظار ثابت",
+    "en": "Stable waiting chair"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "dfcccd9ccdbd.png"
+   ],
+   "featured": false
+  },
+  {
+   "id": 120,
+   "cat": "visitor-chairs",
+   "name": {
+    "ar": "كرسى انتظار ثابت",
+    "en": "Stable waiting chair"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "5ecba59ca409.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 115,
+   "cat": "visitor-chairs",
+   "name": {
+    "ar": "كرسى انتظار ثابت",
+    "en": "Stable waiting chair"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "00ac88a1ded5.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 110,
+   "cat": "visitor-chairs",
+   "name": {
+    "ar": "كرسى انتظار ثابت",
+    "en": "Stable waiting chair"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "ccb9b0b55e19.png"
+   ],
+   "featured": false
+  },
+  {
+   "id": 121,
+   "cat": "visitor-chairs",
+   "name": {
+    "ar": "كرسى انتظار ثابت",
+    "en": "Stable waiting chair"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "4104ea2988cd.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 116,
+   "cat": "visitor-chairs",
+   "name": {
+    "ar": "كرسى انتظار ثابت",
+    "en": "Stable waiting chair"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "018fa7714f0f.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 111,
+   "cat": "visitor-chairs",
+   "name": {
+    "ar": "كرسى انتظار ثابت",
+    "en": "Stable waiting chair"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "d0efc013083f.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 122,
+   "cat": "visitor-chairs",
+   "name": {
+    "ar": "كرسى انتظار ثابت",
+    "en": "Stable waiting chair"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "0afe65cc9aa1.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 117,
+   "cat": "visitor-chairs",
+   "name": {
+    "ar": "كرسى انتظار ثابت",
+    "en": "Stable waiting chair"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "52ed86d6e9e9.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 112,
+   "cat": "visitor-chairs",
+   "name": {
+    "ar": "كرسى انتظار ثابت",
+    "en": "Stable waiting chair"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "8793d3f24bc4.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 123,
+   "cat": "visitor-chairs",
+   "name": {
+    "ar": "كرسى انتظار ثابت",
+    "en": "Stable waiting chair"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "0afe65cc9aa1.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 118,
+   "cat": "visitor-chairs",
+   "name": {
+    "ar": "كرسى انتظار ثابت",
+    "en": "Stable waiting chair"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "69e9d4a16394.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 125,
+   "cat": "lecture-chairs",
+   "name": {
+    "ar": "كرسى محاضرات بطاولة كتابة",
+    "en": "Lecture chair with writing table"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "1da619910a00.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 129,
+   "cat": "lab-chairs",
+   "name": {
+    "ar": "كرسى معمل",
+    "en": "Laboratory chair"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "07351d819709.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 130,
+   "cat": "lab-chairs",
+   "name": {
+    "ar": "كرسى معمل",
+    "en": "Laboratory chair"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "1b8307b99c70.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 126,
+   "cat": "lab-chairs",
+   "name": {
+    "ar": "كرسى معمل",
+    "en": "Laboratory chair"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "23a9231599a7.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 127,
+   "cat": "lab-chairs",
+   "name": {
+    "ar": "كرسى معمل",
+    "en": "Laboratory chair"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "0d4a430c655e.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 128,
+   "cat": "lab-chairs",
+   "name": {
+    "ar": "كرسى معمل",
+    "en": "Laboratory chair"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "555193f1cb2b.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 134,
+   "cat": "waiting-chairs",
+   "name": {
+    "ar": "كرسى انتظار استيل",
+    "en": "Steel Waiting Chair"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "bdefedbf7be5.png"
+   ],
+   "featured": false
+  },
+  {
+   "id": 131,
+   "cat": "waiting-chairs",
+   "name": {
+    "ar": "كرسى انتظار استيل",
+    "en": "Steel Waiting Chair"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "39b94709f297.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 132,
+   "cat": "waiting-chairs",
+   "name": {
+    "ar": "كرسى انتظار استيل",
+    "en": "Steel Waiting Chair"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "6e8cdf19f4d7.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 133,
+   "cat": "waiting-chairs",
+   "name": {
+    "ar": "كرسى انتظار استيل",
+    "en": "Steel Waiting Chair"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "4d8192ce3a65.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 61,
+   "cat": "meeting-tables",
+   "name": {
+    "ar": "طاولة اجتماعات دائرية",
+    "en": "Round table"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "b805d53be0b5.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 62,
+   "cat": "meeting-tables",
+   "name": {
+    "ar": "طاولة اجتماعات دائرية زجاج",
+    "en": "Glass Round table"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "days",
+   "images": [
+    "11ff9e352901.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 60,
+   "cat": "meeting-tables",
+   "name": {
+    "ar": "طاولة اجتماعات ميلامين",
+    "en": "Melamine Meeting Table"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "days",
+   "images": [
+    "72224f467045.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 64,
+   "cat": "sofa-sets",
+   "name": {
+    "ar": "اطقم كنبات",
+    "en": "Sofa Sets"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "1499cee25f33.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 65,
+   "cat": "sofa-sets",
+   "name": {
+    "ar": "اطقم كنبات",
+    "en": "Sofa Sets"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "dec069cc6f1b.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 63,
+   "cat": "sofa-sets",
+   "name": {
+    "ar": "طقم كنب",
+    "en": "Sofa Set"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "5ab2876ed329.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 66,
+   "cat": "workstations",
+   "name": {
+    "ar": "وحدات عمل",
+    "en": "Work stations"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "4441b08ab9e0.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 67,
+   "cat": "workstations",
+   "name": {
+    "ar": "وحدات عمل",
+    "en": "Work stations"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "050294d36af4.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 140,
+   "cat": "workstations",
+   "name": {
+    "ar": "وحدات عمل صناعة وطنية",
+    "en": "Work stations"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "43f60ea75c4e.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 141,
+   "cat": "workstations",
+   "name": {
+    "ar": "وحدات عمل صناعة وطنية",
+    "en": "Work stations"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "4441b08ab9e0.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 139,
+   "cat": "theater-chairs",
+   "name": {
+    "ar": "كرسى مسرح عالى الجودة",
+    "en": "Theater chair High quality"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "16c4311982c8.jpg",
+    "4ce1906d9774.jpg",
+    "4c62eab5061a.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 136,
+   "cat": "theater-chairs",
+   "name": {
+    "ar": "كرسى مسرح عالى الجودة",
+    "en": "Theater chair High quality"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "e43979bd6619.jpg",
+    "ad851fea2e24.jpg",
+    "73341bf4d076.jpg",
+    "11c77ab93d50.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 137,
+   "cat": "theater-chairs",
+   "name": {
+    "ar": "كرسى مسرح عالى الجودة",
+    "en": "Theater chair High quality"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "305681781bca.jpg",
+    "11c77ab93d50.jpg"
+   ],
+   "featured": false
+  },
+  {
+   "id": 138,
+   "cat": "theater-chairs",
+   "name": {
+    "ar": "كرسى مسرح عالى الجودة",
+    "en": "Theater chair High quality"
+   },
+   "desc": {
+    "ar": [],
+    "en": []
+   },
+   "avail": "stock",
+   "images": [
+    "194d9095153b.jpg",
+    "5c5c3361b27d.jpg"
+   ],
+   "featured": false
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Media from '../../../components/Media.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import { categories, groupCats, inCat, inGroup } from '../../../lib/catalog';
+import { t, href, langs, type Lang } from '../../../lib/i18n';
+
+export function getStaticPaths() {
+  const slugs = [...categories.map(c => c.slug), 'chairs'];
+  return langs.flatMap(lang => slugs.map(slug => ({ params: { lang, slug } })));
+}
+const lang = Astro.params.lang as Lang;
+const slug = Astro.params.slug!;
+const d = t[lang];
+const isChairs = slug === 'chairs';
+const cat = categories.find(c => c.slug === slug);
+const group = isChairs ? 'chairs' : cat!.group;
+const title = isChairs ? d.groups.chairs : cat!.name[lang];
+const banner = isChairs ? groupCats('chairs').find(c => c.banner)?.banner : cat!.banner;
+const siblings = group === 'chairs' ? groupCats('chairs') : [];
+const sections = isChairs ? groupCats('chairs').map(c => ({ c, items: inCat(c.slug) })) : [{ c: cat!, items: inCat(slug) }];
+const count = isChairs ? inGroup('chairs').length : cat!.count;
+---
+<Base lang={lang} page="products" path={`categories/${slug}`} title={title}>
+  <header class="phead wrap chead">
+    <ol class="crumbs">
+      <li><a href={href(lang)}>{d.nav.home}</a></li>
+      <li><a href={href(lang, 'products')}>{d.products.title}</a></li>
+      {!isChairs && group === 'chairs' && <li><a href={href(lang, 'categories/chairs')}>{d.groups.chairs}</a></li>}
+      <li aria-current="page">{title}</li>
+    </ol>
+    <div class="chead__row">
+      <h1 class="display h-1" data-split>{title}</h1>
+      <p class="chead__count"><b class="display ltr-num">{count}</b> {d.products.results}</p>
+    </div>
+    {siblings.length > 0 && (
+      <nav class="sibs" aria-label={d.products.subLabel}>
+        <a class="chip" href={href(lang, 'categories/chairs')} aria-current={isChairs ? 'page' : undefined}>{d.products.all}</a>
+        {siblings.map(s => <a class="chip" href={href(lang, `categories/${s.slug}`)} aria-current={s.slug === slug ? 'page' : undefined}>{s.name[lang]} <small class="ltr-num">{s.count}</small></a>)}
+      </nav>
+    )}
+  </header>
+  {banner && (
+    <div class="wrap cbanner" data-reveal>
+      <Media file={banner} alt="" fit="cover" eager sizes="(min-width: 1400px) 1360px, 100vw" widths={[640, 1140]} />
+    </div>
+  )}
+  <div class="wrap section csec">
+    {sections.map(({ c, items }) => (
+      <section aria-labelledby={`s-${c.slug}`} class="cgroup">
+        {isChairs && <h2 id={`s-${c.slug}`} class="display h-2 cgroup__title"><a class="link-u" href={href(lang, `categories/${c.slug}`)}>{c.name[lang]}</a> <small class="ltr-num">{items.length}</small></h2>}
+        {!isChairs && <h2 id={`s-${c.slug}`} class="sr-only">{c.name[lang]}</h2>}
+        <div class="pgrid">{items.map((p, i) => <ProductCard p={p} lang={lang} eager={i < 4 && !banner} />)}</div>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .chead__row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem 2rem; margin-top: 1rem; }
+  .chead__count { color: var(--ink-2); }
+  .chead__count b { font-family: 'Fraunces Variable', serif; font-weight: 300; font-size: var(--fs-2xl); color: var(--navy); line-height: 1; }
+  .sibs { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.8rem; }
+  .chip { display: inline-flex; align-items: center; gap: .3rem; min-block-size: 40px; padding: .4rem .95rem; border-radius: 999px; border: 1px solid var(--line-strong); font-size: var(--fs-sm); transition: background .25s, color .25s; }
+  .chip small { opacity: .8; }
+  .chip:hover { background: var(--paper-2); }
+  .chip[aria-current='page'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .cbanner { margin-top: 2rem; }
+  .cbanner :global(.media) { aspect-ratio: 3 / 1; border-radius: 22px; }
+  .csec { display: grid; gap: var(--space-8); padding-top: 3rem; }
+  .cgroup__title { margin-bottom: 1.6rem; display: flex; gap: .8rem; align-items: baseline; }
+  .cgroup__title small { font-family: var(--font-body); font-size: var(--fs-sm); color: var(--ink-2); }
+</style>

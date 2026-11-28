@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { t, href } from '../lib/i18n';
+const d = t.ar;
+---
+<Base lang="ar" title={d.notFound.title}>
+  <section class="wrap section nf">
+    <p class="kicker">404</p>
+    <h1 class="display h-1">{d.notFound.title}</h1>
+    <p class="lead">{d.notFound.body}</p>
+    <p class="lead" lang="en" dir="ltr">{t.en.notFound.title} — {t.en.notFound.body}</p>
+    <div class="nf__ctas">
+      <a class="btn" href={href('ar')}>{d.notFound.home}</a>
+      <a class="btn btn--ghost" href={href('en')} lang="en">{t.en.notFound.home}</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { display: grid; gap: 1.2rem; justify-items: start; min-height: 60vh; align-content: center; }
+  .nf__ctas { display: flex; gap: .7rem; flex-wrap: wrap; }
+</style>

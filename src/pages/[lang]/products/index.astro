@@ -1,0 +1,77 @@
+---
+import Base from '../../../layouts/Base.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import Icon from '../../../components/Icon.astro';
+import { products, groups, groupCats, inGroup } from '../../../lib/catalog';
+import { t, href, langs, type Lang } from '../../../lib/i18n';
+export function getStaticPaths() { return langs.map(lang => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const d = t[lang];
+// Order the grid the way the categories are listed on the original site.
+const ordered = groups.flatMap(g => groupCats(g).flatMap(c => products.filter(p => p.cat === c.slug)));
+---
+<Base lang={lang} page="products" path="products" title={d.products.title}>
+  <header class="phead wrap">
+    <ol class="crumbs"><li><a href={href(lang)}>{d.nav.home}</a></li><li aria-current="page">{d.products.title}</li></ol>
+    <h1 class="display h-1" data-split>{d.products.title}</h1>
+    <p class="lead" data-reveal>{d.products.lead}</p>
+  </header>
+
+  <section class="wrap section catalog" data-filters aria-label={d.products.title}>
+    <div class="toolbar">
+      <div class="ftabs" data-filter-tabs role="group" aria-label={d.products.filterLabel}>
+        <span class="leaf" aria-hidden="true"></span>
+        <button type="button" data-group="all" aria-pressed="true">{d.products.all} <small class="ltr-num">{products.length}</small></button>
+        {groups.map(g => <button type="button" data-group={g} aria-pressed="false">{d.groups[g]} <small class="ltr-num">{inGroup(g).length}</small></button>)}
+      </div>
+      <label class="search">
+        <Icon name="search" />
+        <span class="sr-only">{d.products.search}</span>
+        <input type="search" data-search-input placeholder={d.products.search} autocomplete="off" />
+      </label>
+    </div>
+    <div class="subs" data-subs hidden role="group" aria-label={d.products.subLabel}>
+      {groupCats('chairs').map(c => <button type="button" class="chip" data-sub={c.slug} aria-pressed="false">{c.name[lang]} <small class="ltr-num">{c.count}</small></button>)}
+    </div>
+    <p class="resultline muted" aria-live="polite"><span class="ltr-num" data-count-out>{products.length}</span> {d.products.results}</p>
+    <div class="pgrid" data-grid>
+      {ordered.map((p, i) => <ProductCard p={p} lang={lang} eager={i < 4} />)}
+    </div>
+    <div class="emptybox" data-empty-state hidden>
+      <p class="display h-3">{d.products.none}</p>
+      <button type="button" class="btn btn--ghost" data-reset>{d.products.reset}</button>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .catalog { padding-top: 2rem; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+  .ftabs { position: relative; display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: var(--paper-2); overflow-x: auto; max-inline-size: 100%; scrollbar-width: none; perspective: 400px; }
+  .ftabs::-webkit-scrollbar { display: none; }
+  .ftabs button { position: relative; z-index: 1; flex: none; min-block-size: 44px; padding: .5rem 1.05rem; border: 0; border-radius: 999px; background: none; font-size: var(--fs-sm); transition: color .3s; white-space: nowrap; }
+  .ftabs button small { opacity: .8; font-size: .75em; margin-inline-start: .15rem; }
+  .ftabs button[aria-pressed='true'] { color: var(--on-navy); }
+  .leaf { position: absolute; top: 4px; left: 0; block-size: calc(100% - 8px); border-radius: 999px; background: var(--navy); box-shadow: 0 6px 16px -8px rgb(2 26 51 / .5); transition: transform .45s var(--ease-out), width .45s var(--ease-out); backface-visibility: visible; }
+  :global(.js) .catalog:not(.is-ready) .leaf { opacity: 0; }
+  :global(html:not(.js)) .ftabs button[aria-pressed='true'] { color: var(--ink); }
+  .search { display: flex; align-items: center; gap: .6rem; min-block-size: 52px; padding-inline: 1rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--stage); inline-size: min(100%, 320px); transition: border-color .25s, box-shadow .25s; }
+  .search:focus-within { border-color: var(--navy); box-shadow: 0 0 0 4px rgb(5 58 110 / .12); }
+  .search input { border: 0; outline: 0; background: none; inline-size: 100%; min-block-size: 48px; }
+  .subs { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+  .subs[hidden] { display: none; }
+  .chip { min-block-size: 40px; padding: .4rem .95rem; border-radius: 999px; border: 1px solid var(--line-strong); background: transparent; font-size: var(--fs-sm); transition: background .25s, color .25s, scale .35s var(--spring); }
+  .chip small { opacity: .8; }
+  .chip:active { scale: .94; }
+  .chip[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .resultline { margin-block: 1.6rem 1.4rem; font-size: var(--fs-sm); }
+  .pgrid { position: relative; }
+  :global(.pcard[hidden]) { display: none; }
+  .emptybox { display: grid; justify-items: start; gap: 1rem; padding-block: 3rem; }
+  .emptybox[hidden] { display: none; }
+  @media (max-width: 640px) {
+    .toolbar { flex-direction: column; align-items: stretch; }
+    .search { inline-size: 100%; }
+    .ftabs { border-radius: 16px; }
+  }
+</style>

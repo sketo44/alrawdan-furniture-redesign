@@ -1,0 +1,27 @@
+---
+import Media from './Media.astro';
+import Icon from './Icon.astro';
+import { catBySlug, type Product } from '../lib/catalog';
+import { href, t, type Lang } from '../lib/i18n';
+interface Props { p: Product; lang: Lang; eager?: boolean }
+const { p, lang, eager = false } = Astro.props;
+const d = t[lang];
+const cat = catBySlug(p.cat);
+const name = p.name[lang];
+---
+<article class="pcard" data-pcard data-id={p.id} data-cat={p.cat} data-group={cat.group}
+  data-search={`${p.name.ar} ${p.name.en} ${cat.name.ar} ${cat.name.en} ${p.id}`.toLowerCase()}>
+  <div class="pcard__stage">
+    <Media file={p.images[0]} alt={name} eager={eager} sizes="(min-width: 1200px) 300px, (min-width: 700px) 30vw, 46vw" widths={[280, 440, 640]} imgAttrs={{ 'data-vt-img': '' }} />
+  </div>
+  <button class="pcard__add" type="button" data-add={p.id} data-name={name} aria-label={`${d.product.add}: ${name}`}>
+    <Icon name="plus" />
+  </button>
+  <div class="pcard__meta">
+    <h3 class="pcard__name"><a href={href(lang, `products/${p.id}`)} data-vt-link>{name}</a></h3>
+    <p class="pcard__sub">
+      <span>{cat.name[lang]}</span>
+      <span class:list={['badge', p.avail === 'days' && 'badge--days']}>{p.avail === 'days' ? d.product.days : d.product.stock}</span>
+    </p>
+  </div>
+</article>

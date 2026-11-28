@@ -1,0 +1,137 @@
+---
+import '../styles/global.css';
+import markWhite from '../assets/brand/mark-white.png';
+import logoOriginal from '../assets/brand/logo-original.jpg';
+import { Image } from 'astro:assets';
+import Icon from '../components/Icon.astro';
+import { site } from '../lib/catalog';
+import { t, href, dir, other, asset, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  page?: 'home' | 'products' | 'projects' | 'about' | 'contact' | 'quote' | 'none';
+  path?: string; // path after the language segment, used for the language switch and hreflang
+  dark?: boolean;
+}
+const { lang, title, description, page = 'none', path = '', dark = false } = Astro.props;
+const d = t[lang];
+const fullTitle = title ? `${title} — ${site.short[lang]}` : `${site.name[lang]} | ${site.slogan[lang]}`;
+const desc = description ?? `${site.name[lang]} — ${d.hero.lead}`;
+const altLang = other(lang);
+const nav = [
+  ['products', d.nav.products, 'products'],
+  ['projects', d.nav.projects, 'projects'],
+  ['about', d.nav.about, 'about'],
+  ['contact', d.nav.contact, 'contact'],
+] as const;
+const canonical = new URL(href(lang, path), Astro.site).href;
+---
+<!doctype html>
+<html lang={lang} dir={dir(lang)}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={desc} />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#053a6e" />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang={lang} href={canonical} />
+  <link rel="alternate" hreflang={altLang} href={new URL(href(altLang, path), Astro.site).href} />
+  <link rel="icon" type="image/png" sizes="32x32" href={asset('favicon-32.png')} />
+  <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={desc} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content={lang === 'ar' ? 'ar_SA' : 'en_US'} />
+  <meta property="og:image" content={new URL(asset('icon-512.png'), Astro.site).href} />
+  <script is:inline>document.documentElement.classList.add('js');</script>
+  <noscript><style>.js [data-reveal]{opacity:1!important;translate:none!important}.js .media img{opacity:1!important}.js .media::before{display:none!important}</style></noscript>
+</head>
+<body data-lang={lang} data-base={import.meta.env.BASE_URL}>
+  <a class="skip" href="#main">{d.skip}</a>
+  <div class="proto" id="proto" role="note">
+    <div class="wrap">
+      <span>{d.proto}</span>
+      <button type="button" data-proto-close aria-label={d.protoClose}><Icon name="close" /></button>
+    </div>
+  </div>
+  <header class:list={['header', dark && 'header--dark']} id="header">
+    <div class="header__bar">
+      <a class="brand" href={href(lang)} aria-label={`${site.short[lang]} — ${d.nav.home}`}>
+        <span class="brand__tile"><Image src={markWhite} alt="" width={52} format="webp" loading="eager" /></span>
+        <span class="brand__name"><b>{site.short[lang]}</b><small>{site.slogan[lang]}</small></span>
+      </a>
+      <nav class="nav" aria-label={lang === 'ar' ? 'التنقل الرئيسي' : 'Main'}>
+        {nav.map(([key, label, p]) => <a href={href(lang, p)} aria-current={page === key ? 'page' : undefined}>{label}</a>)}
+      </nav>
+      <div class="header__actions">
+        <a class="lang lang--desk" href={href(altLang, path)} hreflang={altLang} lang={altLang} aria-label={d.langLabel} data-lang-link>{d.langSwitch}</a>
+        <a class="quote-pill" href={href(lang, 'quote')} aria-label={d.nav.quote} aria-current={page === 'quote' ? 'page' : undefined} data-quote-pill>
+          <Icon name="list" />
+          <span class="quote-pill__label">{d.nav.quote}</span>
+          <span class="quote-pill__count" data-quote-count data-empty aria-live="polite">0</span>
+        </a>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="sheet" data-burger>
+          <span></span><span></span><span class="sr-only">{d.menu}</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="sheet" id="sheet" data-sheet inert>
+    <nav aria-label={d.menu}>
+      <a href={href(lang)}>{d.nav.home}</a>
+      {nav.map(([, label, p]) => <a href={href(lang, p)}>{label}</a>)}
+      <a href={href(lang, 'quote')}>{d.nav.quote}</a>
+    </nav>
+    <div class="sheet__foot">
+      <a class="btn btn--line-light" href={href(altLang, path)} hreflang={altLang} lang={altLang} data-lang-link>{d.langSwitch}</a>
+      <a class="btn btn--line-light" href={`tel:${site.phones[0].number}`}><Icon name="phone" /><span class="ltr-num">{site.phones[0].display}</span></a>
+    </div>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
+
+  <footer class="footer on-navy">
+    <div class="wrap">
+      <div class="footer__top">
+        <div>
+          <Image class="footer__logo" src={logoOriginal} alt={site.name[lang]} width={440} format="webp" loading="lazy" />
+          <p style="margin-top:1.4rem;max-width:36ch;color:var(--on-navy-2)">{site.name[lang]}</p>
+          <p style="margin-top:.6rem;color:var(--on-navy-2)">{site.address[lang].join('، ')}</p>
+        </div>
+        <div>
+          <h2>{d.footer.explore}</h2>
+          <ul>
+            <li><a class="link-u" href={href(lang, 'products')}>{d.nav.products}</a></li>
+            <li><a class="link-u" href={href(lang, 'projects')}>{d.nav.projects}</a></li>
+            <li><a class="link-u" href={href(lang, 'about')}>{d.nav.about}</a></li>
+            <li><a class="link-u" href={href(lang, 'quote')}>{d.nav.quote}</a></li>
+            <li><a class="link-u" href={href(lang, 'terms')}>{d.footer.terms}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>{d.footer.reach}</h2>
+          <ul>
+            {site.phones.map(ph => <li><a class="link-u ltr-num" href={`tel:${ph.number}`}>{ph.display}</a></li>)}
+            <li><a class="link-u" href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li style="color:var(--on-navy-2)">{site.hours[lang].join(' · ')}</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© {new Date().getFullYear()} {site.name[lang]} — {d.footer.rights}</span>
+        <span>{d.footer.proto} <a class="link-u" href={href(lang, 'credits')}>{d.footer.credits}</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toasts" data-toasts role="region" aria-label={lang === 'ar' ? 'الإشعارات' : 'Notifications'}></div>
+  <script type="application/json" id="i18n" set:html={JSON.stringify({ lang, product: d.product, quote: d.quote, toast: d.toast, quoteHref: href(lang, 'quote') })} />
+  <script>import '../scripts/app';</script>
+</body>
+</html>

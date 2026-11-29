@@ -101,6 +101,9 @@ mountPointer();
 /* Hero ornament from the logo (static; also drawn with reduced motion) */
 const heroEl = $('[data-hero]');
 if (heroEl) import('./hero-lines').then(m => m.drawHeroLines(heroEl));
+/* Line field from the logo on navy sections */
+const fields = $$<SVGSVGElement>('[data-lines]');
+if (fields.length) import('./lines').then(m => fields.forEach(f => m.mountLines(f)));
 
 /* Lazy feature modules */
 if (motionOK() && $('[data-split], [data-hero], [data-count]')) import('./motion').then(m => m.mountMotion());

@@ -1,6 +1,6 @@
-@import '@fontsource/ibm-plex-sans-arabic/400.css';
-@import '@fontsource/ibm-plex-sans-arabic/500.css';
-@import '@fontsource/amiri/400.css';
+@import '@fontsource/tajawal/400.css';
+@import '@fontsource/tajawal/500.css';
+@import '@fontsource/tajawal/700.css';
 
 /* ───────────── Tokens ───────────── */
 :root {
@@ -20,14 +20,14 @@
   --on-navy: #f3efe6;
   --on-navy-2: rgb(243 239 230 / .68);
 
-  --font-body: 'IBM Plex Sans Arabic', system-ui, sans-serif;
-  --font-display: 'Amiri', 'IBM Plex Sans Arabic', serif;
-  --lh-display: 1.25;
+  --font-body: 'Tajawal', system-ui, sans-serif;
+  --font-display: 'Tajawal', system-ui, sans-serif;
+  --lh-display: 1.3;
   --track-display: 0;
 
   --fs-xs: .8125rem;
   --fs-sm: .9375rem;
-  --fs-md: 1.0625rem;
+  --fs-md: 1.125rem;
   --fs-lg: clamp(1.15rem, 1rem + .5vw, 1.35rem);
   --fs-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
   --fs-2xl: clamp(2rem, 1.4rem + 2.6vw, 3.6rem);
@@ -50,9 +50,9 @@
   color-scheme: light;
 }
 :root[lang='en'] {
-  --font-display: 'Amiri', Georgia, serif;
-  --lh-display: 1.08;
-  --track-display: -.01em;
+  --font-display: 'Tajawal', system-ui, sans-serif;
+  --lh-display: 1.1;
+  --track-display: -.02em;
 }
 
 /* ───────────── Base ───────────── */
@@ -83,7 +83,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 
 .wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
 .section { padding-block: var(--space-9); }
-.display { font-family: var(--font-display); line-height: var(--lh-display); letter-spacing: var(--track-display); font-weight: 400; }
+.display { font-family: var(--font-display); line-height: var(--lh-display); letter-spacing: var(--track-display); font-weight: 500; }
 .h-hero { font-size: var(--fs-hero); }
 .h-1 { font-size: var(--fs-3xl); }
 .h-2 { font-size: var(--fs-2xl); }
@@ -323,9 +323,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .ltr-num { direction: ltr; unicode-bidi: isolate; display: inline-block; }
 @media (max-width: 860px) { .footer__top { grid-template-columns: 1fr; } }
 
-/* Ribbon: pillars, Kufic hook and baseline drawn at the logo's even line weight */
-.ribbon { block-size: 64px; pointer-events: none; background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='64' viewBox='0 0 96 64'><g fill='none' stroke='%23f3efe6' stroke-opacity='.2' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='M8 64V14a8 8 0 0 1 16 0v50'/><path d='M36 64V34a6 6 0 0 1 12 0v30'/><path d='M60 64V26h28v22H72v-8'/></g><path d='M0 62.5H96' stroke='%23f3efe6' stroke-opacity='.2' stroke-width='3'/></svg>") repeat-x left bottom / 96px 64px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-.ribbon--top { position: absolute; inset-inline: 0; top: 0; transform: scaleY(-1); }
+/* Line field from the logo (see scripts/lines.ts) */
+.lines { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; z-index: -1; pointer-events: none; overflow: hidden; }
+.lines__field { fill: none; stroke: rgb(243 239 230 / .3); stroke-width: 3; stroke-linecap: round; }
+.lines--quiet .lines__field { stroke: rgb(243 239 230 / .15); }
+.lines__route { fill: none; stroke: rgb(243 239 230 / .45); stroke-width: 3; stroke-linecap: round; }
+.lines__trail { fill: none; stroke: var(--red); stroke-width: 3.5; stroke-linecap: round; }
+.lines__diamond rect { fill: var(--red); }
+.footer { isolation: isolate; }
 .footer { position: relative; overflow: hidden; }
 
 /* Follow-the-light surface */
@@ -360,4 +365,4 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .js [data-reveal] { opacity: 1; translate: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
-b, strong { font-weight: 500; }
+b, strong { font-weight: 700; }

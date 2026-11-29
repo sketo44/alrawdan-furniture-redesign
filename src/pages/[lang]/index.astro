@@ -42,9 +42,8 @@ const rows = groups.map(g => {
           <a class="btn btn--line-light" href={href(lang, 'quote')} data-magnetic>{d.hero.ctaSecondary}</a>
         </div>
       </div>
-      <div class="ribbon hero__ribbon" aria-hidden="true"></div>
+      <svg class="lines hero__lines" data-lines data-hero-lines data-seed="11" aria-hidden="true"></svg>
       <svg class="hero__echo" data-hero-echo aria-hidden="true" fill="none" stroke-linecap="round"><path data-left /><path data-right /></svg>
-      <span class="hero__diamond" aria-hidden="true"></span>
       <div class="hero__stage" data-hero-stage>
         {hero.map((p, i) => (
           <figure class="hero__item" data-hero-item style={i === 0 ? '' : 'opacity:0'}>
@@ -82,7 +81,7 @@ const rows = groups.map(g => {
 
   <!-- COLLECTIONS INDEX -->
   <section class="section collections on-navy" data-light aria-labelledby="col-title">
-    <div class="ribbon ribbon--top" aria-hidden="true"></div>
+    <svg class="lines lines--quiet" data-lines data-seed="23" aria-hidden="true"></svg>
     <div class="wrap">
       <header class="sec-head">
         <p class="kicker" data-reveal>{d.collections.kicker}</p>
@@ -180,7 +179,7 @@ const rows = groups.map(g => {
       <a class="btn" href={site.catalogPdf} target="_blank" rel="noopener" data-magnetic><Icon name="download" />{d.catalog.cta}</a>
     </div>
     <div class="band band--contact on-navy" data-light data-reveal style="--d:.08s">
-      <div class="ribbon" aria-hidden="true"></div>
+      <svg class="lines" data-lines data-seed="37" aria-hidden="true"></svg>
       <p class="kicker">{d.nav.contact}</p>
       <h2 class="display h-2">{d.contactBand.title}</h2>
       <ul class="band__list">
@@ -200,7 +199,7 @@ const rows = groups.map(g => {
   :global(.has-scrub) .hero { height: 260vh; }
   :global(.has-scrub) .hero__pin { position: sticky; top: 0; height: 100svh; }
   .hero__copy { position: relative; z-index: 2; text-align: center; display: grid; justify-items: center; gap: .9rem; }
-  .hero__title { font-size: clamp(3rem, 1.2rem + 7vw, 8rem); }
+  .hero__title { font-size: clamp(3rem, 1.2rem + 7vw, 8rem); font-weight: 700; }
   .hero__title { color: #fff; }
   .hero__lead { max-width: 48ch; color: var(--on-navy-2); font-size: var(--fs-lg); }
   .hero__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: .6rem; }
@@ -210,13 +209,10 @@ const rows = groups.map(g => {
     clip-path: inset(calc(100% - min(40svh, 440px)) calc(50% - var(--aw) / 2) 0 round calc(var(--aw) / 2) calc(var(--aw) / 2) 0 0);
   }
   .hero__echo { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; z-index: 0; overflow: visible; stroke: rgb(243 239 230 / .5); stroke-width: 4; }
-  .hero__ribbon { position: absolute; inset-inline: 0; bottom: 0; z-index: 0; }
+  .hero__lines { z-index: 0 !important; }
   .hero__copy, .hero__scroll { z-index: 3; }
   .collections { position: relative; overflow: hidden; }
-  .band--contact { position: relative; overflow: hidden; padding-bottom: calc(var(--space-9) + 40px); }
-  .band--contact > .ribbon { position: absolute; inset-inline: 0; bottom: 0; }
-  .hero__diamond { position: absolute; inset-inline-start: 50%; bottom: calc(min(40svh, 440px) + 1.1rem); inline-size: 14px; block-size: 14px; background: var(--red); transform: translateX(-50%) rotate(45deg); z-index: 1; }
-  [dir='rtl'] .hero__diamond { transform: translateX(50%) rotate(45deg); }
+  .band--contact { position: relative; overflow: hidden; isolation: isolate; }
   .hero__item { position: absolute; inset: 0; margin: 0; display: grid; place-items: end center; }
   .hero__item :global(.media) { background: transparent; position: absolute; left: 0; right: 0; margin-inline: auto; bottom: 3vh; inline-size: min(36vw, 400px, calc(var(--aw, 30vw) * .9)); block-size: min(34svh, 380px, calc(var(--ah, 40svh) * .86)); transform-origin: 50% 100%; }
   .hero__cap { position: absolute; inset-inline-start: var(--gutter); bottom: 3rem; display: grid; gap: .25rem; color: var(--ink); max-width: 26ch; opacity: 0; }
@@ -228,7 +224,6 @@ const rows = groups.map(g => {
   @keyframes drip { 0% { scale: 1 0; } 50% { scale: 1 1; transform-origin: top; } 51% { transform-origin: bottom; } 100% { scale: 1 0; transform-origin: bottom; } }
   @media (max-width: 760px) {
     .hero__stage { --aw: 74vw; clip-path: inset(calc(100% - 40svh) calc(50% - var(--aw) / 2) 0 round calc(var(--aw) / 2) calc(var(--aw) / 2) 0 0); }
-    .hero__diamond { bottom: calc(40svh + .9rem); }
     .hero__item :global(.media) { inline-size: min(62vw, calc(var(--aw, 74vw) * .86)); block-size: min(30svh, calc(var(--ah, 40svh) * .84)); bottom: 2vh; }
     .hero__scroll { display: none; }
     .hero__cap { bottom: auto; top: calc(var(--header-offset, 76px) + 1.5rem); max-width: none; inset-inline-end: var(--gutter); }
@@ -242,7 +237,7 @@ const rows = groups.map(g => {
   .stats > div { padding: 1.6rem 0 0; }
   .stats > div + div { border-inline-start: 1px solid var(--line); padding-inline-start: clamp(1rem, 3vw, 2.5rem); }
   .stats dd { margin: 0; display: grid; gap: .2rem; }
-  .stats b { justify-self: start; font-family: 'Amiri', serif; font-weight: 400; font-size: var(--fs-3xl); line-height: 1; color: var(--navy); }
+  .stats b { justify-self: start; font-family: var(--font-display); font-weight: 400; font-size: var(--fs-3xl); line-height: 1; color: var(--navy); }
   .stats span { color: var(--ink-2); font-size: var(--fs-sm); }
   @media (max-width: 860px) { .manifesto__grid { grid-template-columns: 1fr; } }
 
@@ -291,7 +286,7 @@ const rows = groups.map(g => {
   .service { background: var(--paper-2); }
   .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; counter-reset: s; }
   .steps li { display: grid; gap: .8rem; align-content: start; padding-top: 1.6rem; border-top: 1px solid var(--line-strong); }
-  .steps__no { justify-self: start; font-family: 'Amiri', serif; font-size: 3.2rem; line-height: 1; color: var(--navy); font-weight: 300; }
+  .steps__no { justify-self: start; font-family: var(--font-display); font-size: 3.2rem; line-height: 1; color: var(--navy); font-weight: 300; }
   .guarantee { margin-top: 3.5rem; display: grid; gap: .4rem; padding: 1.6rem 0 0; border-top: 1px solid var(--line); }
   .guarantee .display { font-size: var(--fs-xl); color: var(--navy); }
   .guarantee small { color: var(--ink-2); font-size: var(--fs-xs); }

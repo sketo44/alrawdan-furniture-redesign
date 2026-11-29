@@ -294,24 +294,49 @@ test.describe('reduced motion', () => {
   });
 });
 
-test('logo diamond never overlaps the white doorway (rest and early scroll)', async ({ page }) => {
+test('logo line field: diamond travels its line, stays on screen and off the doorway', async ({ page }) => {
   await page.goto('/ar/');
-  await page.waitForTimeout(1800);
-  const gap = () => page.evaluate(() => {
-    const d = document.querySelector('.hero__diamond')!;
-    if (getComputedStyle(d).opacity === '0' || getComputedStyle(d).visibility === 'hidden') return 999;
+  await page.waitForTimeout(1500);
+  const vp = page.viewportSize()!;
+  // Every navy section on the page carries a generated line field.
+  const fields = await page.locator('svg[data-lines]').evaluateAll(els => els.map(e => e.querySelectorAll('.lines__field path').length));
+  expect(fields.length).toBeGreaterThanOrEqual(3);
+  for (const n of fields) expect(n).toBeGreaterThan(3);
+  await expect(page.locator('.hero__lines .lines__route')).toHaveCount(1);
+  const sample = () => page.evaluate(() => {
+    const t = document.querySelector('.lines__diamond')?.getAttribute('transform') || '';
+    const m = t.match(/translate\(([-\d.]+) ([-\d.]+)\)/);
     const st = document.querySelector<HTMLElement>('[data-hero-stage]')!;
     const top = parseFloat(getComputedStyle(st).clipPath.match(/inset\(([-\d.]+)px/)?.[1] ?? '0');
-    return Math.round(st.getBoundingClientRect().top + top - d.getBoundingClientRect().bottom);
+    const side = parseFloat(getComputedStyle(st).clipPath.match(/inset\([-\d.]+px ([-\d.]+)px/)?.[1] ?? '0');
+    return m ? { x: +m[1], y: +m[2], archTop: top, archL: side, archR: innerWidth - side } : null;
   });
-  expect(await gap()).toBeGreaterThanOrEqual(0);
-  // Buttons stay clear of the diamond at rest.
-  const btnBottom = await page.locator('.hero__ctas').evaluate(e => e.getBoundingClientRect().bottom);
-  const dTop = await page.locator('.hero__diamond').evaluate(e => e.getBoundingClientRect().top);
-  expect(dTop).toBeGreaterThan(btnBottom);
-  for (const f of [0.03, 0.06, 0.1, 0.16]) {
-    await page.evaluate(f => scrollTo(0, (document.querySelector<HTMLElement>('[data-hero]')!.offsetHeight - innerHeight) * f), f);
-    await page.waitForTimeout(1100);
-    expect(await gap(), `scroll ${f}`).toBeGreaterThanOrEqual(-1);
+  const seen = new Set<string>();
+  for (let k = 0; k < 24; k++) {
+    const s = await sample();
+    expect(s).not.toBeNull();
+    seen.add(`${Math.round(s!.x)},${Math.round(s!.y)}`);
+    expect(s!.x).toBeGreaterThanOrEqual(0); expect(s!.x).toBeLessThanOrEqual(vp.width);
+    expect(s!.y).toBeGreaterThanOrEqual(0); expect(s!.y).toBeLessThanOrEqual(vp.height);
+    // Never inside the white doorway's rectangle body.
+    const inDoor = s!.y > s!.archTop + 40 && s!.x > s!.archL && s!.x < s!.archR;
+    expect(inDoor, `diamond at ${s!.x},${s!.y}`).toBe(false);
+    await page.waitForTimeout(300);
   }
+  expect(seen.size, 'the diamond actually moves').toBeGreaterThan(4);
+  // Scrolling clears the field before the doorway opens over it.
+  await page.evaluate(() => scrollTo(0, (document.querySelector<HTMLElement>('[data-hero]')!.offsetHeight - innerHeight) * 0.12));
+  await page.waitForTimeout(1200);
+  expect(Number(await page.locator('.hero__lines').evaluate(e => getComputedStyle(e).opacity))).toBeLessThan(0.05);
+});
+
+test.describe('line field with reduced motion', () => {
+  test.use({ reducedMotion: 'reduce' });
+  test('lines are drawn and the diamond rests at the apex', async ({ page }) => {
+    await page.goto('/ar/');
+    await page.waitForTimeout(1200);
+    const a = await page.locator('.lines__diamond').getAttribute('transform');
+    await page.waitForTimeout(1500);
+    expect(await page.locator('.lines__diamond').getAttribute('transform')).toBe(a);
+  });
 });

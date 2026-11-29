@@ -1,5 +1,5 @@
 // Hero ornament drawn from the Al-Rawdan mark: the white doorway (arch) is framed by an outline arch
-// that breaks at its apex, and the red diamond sits in that break — the same composition as the logo.
+// that breaks at its apex; the red diamond starts from that break (see lines.ts) — as in the logo.
 // Geometry is measured from the stage and the copy block, so on short phones the doorway shrinks to the
 // space left under the buttons instead of colliding with them.
 
@@ -30,7 +30,6 @@ export function archClip(a: Arch) {
 export function drawHeroLines(hero: HTMLElement) {
   const stage = hero.querySelector<HTMLElement>('[data-hero-stage]')!;
   const svg = hero.querySelector<SVGSVGElement>('[data-hero-echo]')!;
-  const diamond = hero.querySelector<HTMLElement>('.hero__diamond')!;
   const paint = () => {
     const a = archGeom(stage);
     const R = a.r + ECHO, cy = a.top + a.r, g = 15;
@@ -40,8 +39,6 @@ export function drawHeroLines(hero: HTMLElement) {
     svg.querySelector('[data-right]')!.setAttribute('d', `M${a.cx + R} ${a.h}V${cy}A${R} ${R} 0 0 0 ${a.cx + g} ${ay}`);
     hero.style.setProperty('--ah', `${a.ah}px`);
     hero.style.setProperty('--aw', `${a.aw}px`);
-    diamond.style.bottom = 'auto';
-    diamond.style.top = `${cy - R - 7}px`;
     // With scroll animation on, GSAP owns the clip; otherwise keep the CSS fallback in step with the outline.
     if (!document.documentElement.classList.contains('has-scrub')) stage.style.clipPath = archClip(a);
   };

@@ -42,29 +42,23 @@ function mountHero(hero: HTMLElement) {
   const items = $$('[data-hero-item]', hero);
   const caps = items.map(i => $('.hero__cap', i));
   const media = items.map(i => $('.media', i));
-  const diamond = $('.hero__diamond', hero);
   const scroll = $('.hero__scroll', hero);
 
   const echo = $('[data-hero-echo]', hero);
-  const ribbon = $('.hero__ribbon', hero);
+  const lines = $('.hero__lines', hero);
   const arch = () => archClip(archGeom(stage));
-  // How far the apex travels while the doorway opens to full screen.
-  const rise = () => -archGeom(stage).top;
 
-  gsap.from([stage, echo, diamond], { y: () => stage.clientHeight * 0.18, duration: 1.4, ease: 'expo.out', delay: .1 });
+  gsap.from([stage, echo], { y: () => stage.clientHeight * 0.18, duration: 1.4, ease: 'expo.out', delay: .1 });
   const tl = gsap.timeline({
     defaults: { ease: 'none' },
     scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true },
   });
   tl.to(copy, { yPercent: -18, autoAlpha: 0, duration: 0.24 }, 0)
     .to(scroll, { autoAlpha: 0, duration: 0.1 }, 0)
-    // The diamond and the outline arch ride up with the apex instead of being overtaken by it.
-    .to([diamond, echo], { y: rise, duration: 0.34, ease: 'power2.inOut' }, 0.02)
-    .to(echo, { autoAlpha: 0, duration: 0.12 }, 0.04)
-    .to(ribbon, { autoAlpha: 0, duration: 0.14 }, 0.02)
-    .to(diamond, { autoAlpha: 0, duration: 0.08 }, 0.26)
-    .fromTo(stage, { clipPath: arch }, { clipPath: 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)', duration: 0.34, ease: 'power2.inOut', immediateRender: true }, 0.02)
-    .to(media, { scale: 1.32, yPercent: -10, duration: 0.34, ease: 'power2.inOut' }, 0.02)
+    // The line field (and the travelling diamond) clears before the doorway starts to open.
+    .to([lines, echo], { autoAlpha: 0, duration: 0.05 }, 0)
+    .fromTo(stage, { clipPath: arch }, { clipPath: 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)', duration: 0.34, ease: 'power2.inOut', immediateRender: true }, 0.05)
+    .to(media, { scale: 1.32, yPercent: -10, duration: 0.34, ease: 'power2.inOut' }, 0.05)
     .to(caps[0], { autoAlpha: 1, duration: 0.06 }, 0.3);
   // Sequential hand-off (out, then in) so two cut-out photos never ghost over each other.
   const seg = 0.56 / items.length;

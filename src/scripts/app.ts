@@ -32,6 +32,8 @@ function setMenu(open: boolean) {
   sheet.style.setProperty('--ox', `${r.left + r.width / 2}px`);
   sheet.style.setProperty('--oy', `${r.top + r.height / 2}px`);
   burger.setAttribute('aria-expanded', String(open));
+  const lbl = burger.querySelector<HTMLElement>('[data-burger-label]');
+  if (lbl) lbl.textContent = (open ? burger.dataset.labelClose : burger.dataset.labelOpen) || '';
   sheet.classList.toggle('is-open', open);
   header.classList.toggle('is-menu', open);
   sheet.inert = !open;

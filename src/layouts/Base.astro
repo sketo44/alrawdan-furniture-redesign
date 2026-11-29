@@ -74,8 +74,9 @@ const canonical = new URL(href(lang, path), Astro.site).href;
           <span class="quote-pill__label">{d.nav.quote}</span>
           <span class="quote-pill__count" data-quote-count data-empty aria-live="polite">0</span>
         </a>
-        <button class="burger" type="button" aria-expanded="false" aria-controls="sheet" data-burger>
-          <span></span><span></span><span class="sr-only">{d.menu}</span>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="sheet" data-burger data-label-open={d.menu} data-label-close={d.close}>
+          <span class="burger__icon" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="burger__label" data-burger-label>{d.menu}</span>
         </button>
       </div>
     </div>

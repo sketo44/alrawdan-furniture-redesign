@@ -216,7 +216,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* ───────────── Media with skeleton ───────────── */
 .media { position: relative; overflow: hidden; background: var(--stage); isolation: isolate; }
 .media img { inline-size: 100%; block-size: 100%; }
-.media--contain img { object-fit: contain; }
+/* Product photos are never enlarged beyond their original pixel size, so small originals stay sharp. */
+.media--contain img { position: absolute; inset: 0; margin: auto; object-fit: contain; max-inline-size: var(--nw, 100%); max-block-size: var(--nh, 100%); }
 .media--cover img { object-fit: cover; }
 /* Skeleton: a static tint, plus a compositor-only sweep that runs only while the frame is on screen. */
 .js .media:not(.is-loaded)::before { content: ''; position: absolute; inset: 0; z-index: 1; background: var(--paper-2); }

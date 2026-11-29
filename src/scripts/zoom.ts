@@ -36,7 +36,7 @@ export function mountZoom(gallery: HTMLElement) {
   // Base size: the photo fitted (contain) into the stage; s scales from there.
   const fit = () => {
     const r = stage.getBoundingClientRect(), sh = shots[index];
-    const k = Math.min(r.width / sh.w, r.height / sh.h);
+    const k = Math.min(r.width / sh.w, r.height / sh.h, 1);
     return { r, w: sh.w * k, h: sh.h * k };
   };
   function bound() {
@@ -55,6 +55,8 @@ export function mountZoom(gallery: HTMLElement) {
     const sh = shots[index];
     img.src = sh.src; img.alt = sh.alt;
     img.style.aspectRatio = `${sh.w} / ${sh.h}`;
+    img.style.maxInlineSize = `min(100%, ${sh.w}px)`;
+    img.style.maxBlockSize = `min(100%, ${sh.h}px)`;
     s = 1; tx = ty = 0; paint();
     count.textContent = `${index + 1} / ${shots.length}`;
   }

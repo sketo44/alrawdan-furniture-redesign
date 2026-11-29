@@ -37,6 +37,7 @@ const ordered = groups.flatMap(g => groupCats(g).flatMap(c => products.filter(p 
       <p class="muted" aria-live="polite"><span class="ltr-num" data-count-out>{products.length}</span> {d.products.results}<span data-active-label></span></p>
       <button type="button" class="clear-all" data-clear hidden><Icon name="close" />{lang === 'ar' ? 'مسح الفلاتر' : 'Clear filters'}</button>
     </div>
+    <h2 class="sr-only">{lang === 'ar' ? 'قائمة المنتجات' : 'Product list'}</h2>
     <div class="pgrid" data-grid>
       {ordered.map((p, i) => <ProductCard p={p} lang={lang} eager={i < 4} />)}
     </div>

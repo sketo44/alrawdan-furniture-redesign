@@ -13,7 +13,9 @@ function watch(page: Page) {
   page.on('pageerror', e => errors.push(String(e)));
   page.on('requestfailed', r => errors.push(`failed: ${r.url()}`));
   page.on('response', r => { if (r.status() >= 400) errors.push(`${r.status()}: ${r.url()}`); });
-  page.on('request', r => { const u = new URL(r.url()); if (!['localhost', '127.0.0.1'].includes(u.hostname) && u.protocol.startsWith('http')) external.push(r.url()); });
+  // The site's own host (localhost, or the deployed host when BASE_URL is set) is not third-party.
+  const own = ['localhost', '127.0.0.1', new URL(process.env.BASE_URL || 'http://localhost').hostname];
+  page.on('request', r => { const u = new URL(r.url()); if (!own.includes(u.hostname) && u.protocol.startsWith('http')) external.push(r.url()); });
   return { errors, external };
 }
 
@@ -113,13 +115,13 @@ test('animated product filters, chair families and search', async ({ page }) => 
   await expect(page.locator('button[data-group="theater"]')).toHaveAttribute('aria-pressed', 'true');
 });
 
-test('quote flow: add, stepper, remove + undo, validation, demo submit', async ({ page }) => {
+test('quote flow: add, quantities, notes, remove + undo, draft, review, edit, confirm, WhatsApp copy', async ({ page }) => {
   const w = watch(page);
   await page.goto('/ar/products/');
   const card = page.locator('[data-pcard]').first();
   await card.hover();
   await card.locator('[data-add]').click();
-  await expect(page.locator('.toast')).toBeVisible();
+  await expect(page.locator('.toast').first()).toBeVisible();
   await expect(page.locator('[data-quote-count]')).toHaveText('1');
 
   await page.goto('/ar/products/51/');
@@ -132,34 +134,63 @@ test('quote flow: add, stepper, remove + undo, validation, demo submit', async (
   await page.goto('/ar/quote/');
   const rows = page.locator('.qrow');
   await expect(rows).toHaveCount(2);
+  await expect(rows.first().locator('img')).toBeVisible();
   await expect(page.locator('[data-qtotal]')).toHaveText('2');
+  // Quantity edit and per-item note (both persisted).
   await rows.first().locator('[data-step="1"]').click();
   await expect(page.locator('[data-quote-count]')).toHaveText('5');
+  await rows.last().locator('summary').click();
+  await rows.last().locator('[data-note]').fill('لون أسود');
+  // Remove + undo.
   await rows.first().locator('[data-rm]').click();
   await expect(rows).toHaveCount(1);
-  await page.locator('.toast__action').click();
+  await page.locator('.toast__action').first().click();
   await expect(rows).toHaveCount(2);
 
-  // Invalid submit
-  await page.locator('[data-send]').click();
+  // Validation, then a draft that survives navigation.
+  await page.locator('[data-review-btn]').click();
   await expect(page.locator('#f-name')).toHaveAttribute('aria-invalid', 'true');
+  await page.locator('input[name="ctype"][value="org"]').check({ force: true });
+  await expect(page.locator('[data-org-field]')).toBeVisible();
+  await page.locator('#f-org').fill('شركة تجريبية');
   await page.locator('#f-name').fill('اختبار');
   await page.locator('#f-phone').fill('12345');
   await page.locator('#f-city').fill('بريدة');
-  await page.locator('[data-send]').click();
+  await page.goto('/ar/about/');
+  await page.goto('/ar/quote/');
+  await expect(page.locator('#f-name')).toHaveValue('اختبار');
+  await expect(page.locator('#f-org')).toHaveValue('شركة تجريبية');
+  await expect(page.locator('.qrow').last().locator('[data-note]')).toHaveValue('لون أسود');
+  await page.locator('[data-review-btn]').click();
   await expect(page.locator('#f-phone')).toHaveAttribute('aria-invalid', 'true');
-  // Valid submit
   await page.locator('#f-phone').fill('0551234567');
-  await page.locator('[data-send]').click();
+
+  // Review → edit → review → confirm.
+  await page.locator('[data-review-btn]').click();
+  await expect(page.locator('[data-stage-review]')).toBeVisible();
+  await expect(page.locator('[data-review-items] li')).toHaveCount(2);
+  await expect(page.locator('[data-review-who]')).toContainText('شركة تجريبية');
+  await page.locator('[data-edit]').click();
+  await expect(page.locator('[data-quote-form]')).toBeVisible();
+  await page.locator('#f-city').fill('الرياض');
+  await page.locator('[data-review-btn]').click();
+  await expect(page.locator('[data-review-who]')).toContainText('الرياض');
+  await page.locator('[data-confirm]').click();
   await expect(page.locator('#quote-ok')).toBeVisible();
   await expect(page.locator('[data-qsummary] li')).toHaveCount(2);
+  const wa = await page.locator('[data-wa-text]').inputValue();
+  expect(wa).toContain('#51');
+  expect(wa).toContain('لون أسود');
+  expect(wa).toContain('الرياض');
+  await page.locator('[data-copy-wa]').click();
+  await expect(page.locator('.toast').last()).toBeVisible();
   await expect(page.locator('[data-quote-count]')).toHaveAttribute('data-empty', '');
   expect(w.external).toEqual([]);
-  // Empty list cannot be sent
+  // Empty list cannot be reviewed.
   await page.locator('[data-again]').click();
   await page.locator('#f-name').fill('x'); await page.locator('#f-phone').fill('0551234567'); await page.locator('#f-city').fill('x');
-  await page.locator('[data-send]').click();
-  await expect(page.locator('#quote-ok')).toBeHidden();
+  await page.locator('[data-review-btn]').click();
+  await expect(page.locator('[data-stage-review]')).toBeHidden();
 });
 
 test('contact demo form validates and never sends', async ({ page }) => {
@@ -296,16 +327,18 @@ test.describe('reduced motion', () => {
 
 test('logo line field: diamond travels its line, stays on screen and off the doorway', async ({ page }) => {
   await page.goto('/ar/');
-  await page.waitForTimeout(1500);
+  await expect(page.locator('.lines-runner')).toHaveClass(/is-on/, { timeout: 8000 });
   const vp = page.viewportSize()!;
   // Every navy section on the page carries a generated line field.
+  // Each field is drawn in its own idle callback after load, so wait for all of them.
+  await expect.poll(() => page.locator('svg[data-lines]').evaluateAll(els => els.every(e => e.classList.contains('is-drawn'))), { timeout: 10_000 }).toBe(true);
   const fields = await page.locator('svg[data-lines]').evaluateAll(els => els.map(e => e.querySelectorAll('.lines__field path').length));
   expect(fields.length).toBeGreaterThanOrEqual(3);
   for (const n of fields) expect(n).toBeGreaterThan(3);
   await expect(page.locator('.hero__lines .lines__route')).toHaveCount(1);
   const sample = () => page.evaluate(() => {
-    const t = document.querySelector('.lines__diamond')?.getAttribute('transform') || '';
-    const m = t.match(/translate\(([-\d.]+) ([-\d.]+)\)/);
+    const t = document.querySelector<HTMLElement>('.lines-runner')?.style.translate || '';
+    const m = t.match(/([-\d.]+)px ([-\d.]+)px/);
     const st = document.querySelector<HTMLElement>('[data-hero-stage]')!;
     const top = parseFloat(getComputedStyle(st).clipPath.match(/inset\(([-\d.]+)px/)?.[1] ?? '0');
     const side = parseFloat(getComputedStyle(st).clipPath.match(/inset\([-\d.]+px ([-\d.]+)px/)?.[1] ?? '0');
@@ -335,8 +368,9 @@ test.describe('line field with reduced motion', () => {
   test('lines are drawn and the diamond rests at the apex', async ({ page }) => {
     await page.goto('/ar/');
     await page.waitForTimeout(1200);
-    const a = await page.locator('.lines__diamond').getAttribute('transform');
+    await expect(page.locator('.lines-runner')).toHaveClass(/is-on/);
+    const a = await page.locator('.lines-runner').evaluate(e => e.style.translate);
     await page.waitForTimeout(1500);
-    expect(await page.locator('.lines__diamond').getAttribute('transform')).toBe(a);
+    expect(await page.locator('.lines-runner').evaluate(e => e.style.translate)).toBe(a);
   });
 });

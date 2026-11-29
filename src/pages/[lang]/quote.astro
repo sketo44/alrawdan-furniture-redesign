@@ -40,8 +40,10 @@ const steps = q.steps.split('|');
         <p class="notice">{d.proto}</p>
         <fieldset class="seg">
           <legend>{q.ctype}</legend>
-          <label><input type="radio" name="ctype" value="individual" checked /><span>{q.individual}</span></label>
-          <label><input type="radio" name="ctype" value="org" /><span>{q.org}</span></label>
+          <div class="seg__opts">
+            <label><input type="radio" name="ctype" value="individual" checked /><span>{q.individual}</span></label>
+            <label><input type="radio" name="ctype" value="org" /><span>{q.org}</span></label>
+          </div>
         </fieldset>
         <div class="form-grid">
           <div class="field full" data-org-field hidden><label for="f-org">{q.orgName}</label><input id="f-org" name="org" required autocomplete="organization" /><span class="field__err" aria-live="polite"></span></div>
@@ -129,8 +131,9 @@ const steps = q.steps.split('|');
   .qform { position: sticky; top: calc(var(--header-offset, 76px) + 1rem); padding: clamp(1.2rem, 3vw, 2.2rem); border-radius: 24px; background: var(--stage); border: 1px solid var(--line); }
   .qform form { display: grid; gap: 1.3rem; }
   .qform__go { justify-self: start; }
-  .seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin: 0; border: 0; border-radius: 999px; background: var(--paper-2); justify-self: start; }
-  .seg legend { float: inline-start; inline-size: 100%; font-size: var(--fs-sm); font-weight: 500; margin-bottom: .5rem; padding: 0; }
+  .seg { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+  .seg legend { font-size: var(--fs-sm); font-weight: 500; margin-bottom: .5rem; padding: 0; }
+  .seg__opts { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: var(--paper-2); }
   .seg label { position: relative; }
   .seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
   .seg span { display: inline-flex; align-items: center; min-block-size: 42px; padding: .4rem 1.1rem; border-radius: 999px; font-size: var(--fs-sm); transition: background .3s var(--ease-out), color .3s; }

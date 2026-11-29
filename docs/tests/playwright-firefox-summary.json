@@ -1,0 +1,44 @@
+{
+ "date": "2026-11-29T10:54:25.520Z",
+ "browser": "Firefox 159 (Playwright 1.65.1)",
+ "stats": {
+  "startTime": "2026-11-29T10:49:59.412Z",
+  "duration": 260354.342,
+  "expected": 167,
+  "skipped": 7,
+  "unexpected": 0,
+  "flaky": 0
+ },
+ "byFileAndProject": {
+  "a11y.spec.ts | firefox-desktop": {
+   "p": 14,
+   "f": 0,
+   "s": 0
+  },
+  "a11y.spec.ts | firefox-mobile": {
+   "p": 14,
+   "f": 0,
+   "s": 0
+  },
+  "final.spec.ts | firefox-desktop": {
+   "p": 16,
+   "f": 0,
+   "s": 1
+  },
+  "final.spec.ts | firefox-mobile": {
+   "p": 13,
+   "f": 0,
+   "s": 4
+  },
+  "site.spec.ts | firefox-desktop": {
+   "p": 55,
+   "f": 0,
+   "s": 1
+  },
+  "site.spec.ts | firefox-mobile": {
+   "p": 55,
+   "f": 0,
+   "s": 1
+  }
+ }
+}

@@ -18,7 +18,7 @@ const { file, alt, sizes = '(min-width: 900px) 25vw, 50vw', widths = [320, 560, 
 const meta = img(file);
 const w = [...new Set(widths.map(x => Math.min(x, meta.width)))];
 ---
-<div class:list={['media', `media--${fit}`, cls]} data-media>
+<div class:list={['media', `media--${fit}`, cls]} data-media style={fit === 'contain' ? `--nw:${meta.width}px;--nh:${meta.height}px` : undefined}>
   <Image
     src={meta}
     alt={alt}

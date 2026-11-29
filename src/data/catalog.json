@@ -206,7 +206,9 @@
    "images": [
     "8ed8e408d26a.jpg"
    ],
-   "featured": true
+   "featured": true,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 73,
@@ -223,7 +225,9 @@
    "images": [
     "01de5ab06b25.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 74,
@@ -241,7 +245,9 @@
     "d88b569cda19.jpg",
     "3f32785a14d5.jpg"
    ],
-   "featured": true
+   "featured": true,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 53,
@@ -260,7 +266,9 @@
    "images": [
     "4a7206972ad0.jpg"
    ],
-   "featured": true
+   "featured": true,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 54,
@@ -277,7 +285,9 @@
    "images": [
     "f72c3fb5a0ad.jpg"
    ],
-   "featured": true
+   "featured": true,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 55,
@@ -294,7 +304,9 @@
    "images": [
     "0d9887568d7b.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 70,
@@ -311,7 +323,9 @@
    "images": [
     "58d4f3635be0.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 71,
@@ -328,7 +342,9 @@
    "images": [
     "ca2bc65c2713.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 69,
@@ -345,7 +361,9 @@
    "images": [
     "2f2d0d3b39c7.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 56,
@@ -365,7 +383,9 @@
     "37a76c5fe364.jpg",
     "6afcd359a2a4.jpg"
    ],
-   "featured": true
+   "featured": true,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 51,
@@ -391,7 +411,16 @@
     "1705a7c77a83.jpg",
     "00ac88a1ded5.jpg"
    ],
-   "featured": true
+   "featured": true,
+   "reviews": [
+    {
+     "author": "احمد",
+     "date": "2017-12-18",
+     "rating": 5,
+     "text": "ممتاز"
+    }
+   ],
+   "possibleDuplicateOf": null
   },
   {
    "id": 77,
@@ -412,7 +441,9 @@
     "dc3c129fccd8.jpg",
     "69e9d4a16394.jpg"
    ],
-   "featured": true
+   "featured": true,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 135,
@@ -431,7 +462,9 @@
     "3ab1ca4fd2c0.jpg",
     "af975d31c100.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 90,
@@ -448,7 +481,9 @@
    "images": [
     "bfce019da5e1.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 91,
@@ -465,7 +500,9 @@
    "images": [
     "1f484b9ead1e.png"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 88,
@@ -482,7 +519,9 @@
    "images": [
     "c1c4c8ce3e8e.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 92,
@@ -501,7 +540,9 @@
     "e53ea8a1e601.png",
     "dfcccd9ccdbd.png"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 87,
@@ -518,7 +559,9 @@
    "images": [
     "f6017b94b427.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 89,
@@ -537,7 +580,9 @@
    "images": [
     "eba95f200bc6.jpg"
    ],
-   "featured": true
+   "featured": true,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 85,
@@ -554,7 +599,9 @@
    "images": [
     "954ee36935f3.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 86,
@@ -571,7 +618,9 @@
    "images": [
     "26aaf8b5433c.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 75,
@@ -588,7 +637,9 @@
    "images": [
     "2fe275ade76f.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 83,
@@ -606,7 +657,9 @@
     "8b0c39f1f8b3.jpg",
     "d0efc013083f.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 84,
@@ -626,7 +679,9 @@
     "76be6c1c12d6.jpg",
     "52ed86d6e9e9.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 79,
@@ -645,7 +700,9 @@
     "04547208d27e.jpg",
     "8d4d2773291b.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 80,
@@ -662,7 +719,9 @@
    "images": [
     "2ecbd5269964.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 81,
@@ -680,7 +739,9 @@
     "07f07a971b3f.jpg",
     "044ad18540d7.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 82,
@@ -698,7 +759,9 @@
     "964faa2aa50e.jpg",
     "8793d3f24bc4.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 76,
@@ -715,7 +778,9 @@
    "images": [
     "1705a7c77a83.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 78,
@@ -732,7 +797,9 @@
    "images": [
     "dc3c129fccd8.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 100,
@@ -749,7 +816,9 @@
    "images": [
     "38478bcb331d.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 106,
@@ -766,7 +835,9 @@
    "images": [
     "8cd7020cf8c6.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 101,
@@ -783,7 +854,9 @@
    "images": [
     "223b61f27b50.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 107,
@@ -800,7 +873,9 @@
    "images": [
     "b1f2cfca69fa.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 102,
@@ -817,7 +892,9 @@
    "images": [
     "c28980af0a1f.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 103,
@@ -834,7 +911,9 @@
    "images": [
     "c551991447b1.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 96,
@@ -851,7 +930,9 @@
    "images": [
     "4c9d29533ec4.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 97,
@@ -869,7 +950,9 @@
     "e078f004e72d.jpg",
     "fa94af9848a1.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 98,
@@ -886,7 +969,9 @@
    "images": [
     "04547208d27e.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 99,
@@ -903,7 +988,9 @@
    "images": [
     "b898bf6a3f29.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 57,
@@ -920,7 +1007,9 @@
    "images": [
     "71794a5edbad.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 94,
@@ -937,7 +1026,9 @@
    "images": [
     "e53ea8a1e601.png"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 95,
@@ -954,7 +1045,9 @@
    "images": [
     "89c2c756ccdd.png"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 93,
@@ -971,7 +1064,9 @@
    "images": [
     "c24148d4d2b0.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 104,
@@ -988,7 +1083,9 @@
    "images": [
     "280d413d9e52.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 105,
@@ -1007,7 +1104,9 @@
     "351f5b1d2b54.jpg",
     "f209aff334cd.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 58,
@@ -1024,7 +1123,9 @@
    "images": [
     "76be6c1c12d6.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 113,
@@ -1041,7 +1142,9 @@
    "images": [
     "8d4d2773291b.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 124,
@@ -1058,7 +1161,9 @@
    "images": [
     "af975d31c100.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 108,
@@ -1075,7 +1180,9 @@
    "images": [
     "1d8f4225d8a7.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 119,
@@ -1092,7 +1199,9 @@
    "images": [
     "69e9d4a16394.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": 118
   },
   {
    "id": 114,
@@ -1109,7 +1218,9 @@
    "images": [
     "a0f0a314852d.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 109,
@@ -1126,7 +1237,9 @@
    "images": [
     "dfcccd9ccdbd.png"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 120,
@@ -1143,7 +1256,9 @@
    "images": [
     "5ecba59ca409.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 115,
@@ -1160,7 +1275,9 @@
    "images": [
     "00ac88a1ded5.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 110,
@@ -1177,7 +1294,9 @@
    "images": [
     "ccb9b0b55e19.png"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 121,
@@ -1194,7 +1313,9 @@
    "images": [
     "4104ea2988cd.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 116,
@@ -1211,7 +1332,9 @@
    "images": [
     "018fa7714f0f.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 111,
@@ -1228,7 +1351,9 @@
    "images": [
     "d0efc013083f.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 122,
@@ -1245,7 +1370,9 @@
    "images": [
     "0afe65cc9aa1.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 117,
@@ -1262,7 +1389,9 @@
    "images": [
     "52ed86d6e9e9.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 112,
@@ -1279,7 +1408,9 @@
    "images": [
     "8793d3f24bc4.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 123,
@@ -1296,7 +1427,9 @@
    "images": [
     "0afe65cc9aa1.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": 122
   },
   {
    "id": 118,
@@ -1313,7 +1446,9 @@
    "images": [
     "69e9d4a16394.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 125,
@@ -1330,7 +1465,9 @@
    "images": [
     "1da619910a00.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 129,
@@ -1347,7 +1484,9 @@
    "images": [
     "07351d819709.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 130,
@@ -1364,7 +1503,9 @@
    "images": [
     "1b8307b99c70.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 126,
@@ -1381,7 +1522,9 @@
    "images": [
     "23a9231599a7.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 127,
@@ -1398,7 +1541,9 @@
    "images": [
     "0d4a430c655e.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 128,
@@ -1415,7 +1560,9 @@
    "images": [
     "555193f1cb2b.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 134,
@@ -1432,7 +1579,9 @@
    "images": [
     "bdefedbf7be5.png"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 131,
@@ -1449,7 +1598,9 @@
    "images": [
     "39b94709f297.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 132,
@@ -1466,7 +1617,9 @@
    "images": [
     "6e8cdf19f4d7.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 133,
@@ -1483,7 +1636,9 @@
    "images": [
     "4d8192ce3a65.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 61,
@@ -1500,7 +1655,9 @@
    "images": [
     "b805d53be0b5.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 62,
@@ -1517,7 +1674,9 @@
    "images": [
     "11ff9e352901.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 60,
@@ -1534,7 +1693,9 @@
    "images": [
     "72224f467045.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 64,
@@ -1551,7 +1712,9 @@
    "images": [
     "1499cee25f33.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 65,
@@ -1568,7 +1731,9 @@
    "images": [
     "dec069cc6f1b.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 63,
@@ -1585,7 +1750,9 @@
    "images": [
     "5ab2876ed329.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 66,
@@ -1602,7 +1769,9 @@
    "images": [
     "4441b08ab9e0.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 67,
@@ -1619,7 +1788,9 @@
    "images": [
     "050294d36af4.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 140,
@@ -1636,7 +1807,9 @@
    "images": [
     "43f60ea75c4e.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 141,
@@ -1653,7 +1826,9 @@
    "images": [
     "4441b08ab9e0.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 139,
@@ -1672,7 +1847,9 @@
     "4ce1906d9774.jpg",
     "4c62eab5061a.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 136,
@@ -1692,7 +1869,9 @@
     "73341bf4d076.jpg",
     "11c77ab93d50.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 137,
@@ -1710,7 +1889,9 @@
     "305681781bca.jpg",
     "11c77ab93d50.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   },
   {
    "id": 138,
@@ -1728,7 +1909,9 @@
     "194d9095153b.jpg",
     "5c5c3361b27d.jpg"
    ],
-   "featured": false
+   "featured": false,
+   "reviews": [],
+   "possibleDuplicateOf": null
   }
  ]
 }

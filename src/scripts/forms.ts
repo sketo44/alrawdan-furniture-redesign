@@ -6,45 +6,51 @@ import { toast } from './toast';
 const PHONE = /^(?:\+?966|00966|0)?5\d{8}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-export function mountForm(form: HTMLFormElement, opts: { beforeSend?: () => boolean; onSent?: (data: FormData) => void } = {}) {
+export function wireValidation(form: HTMLFormElement) {
   const L = i18n().quote;
   form.noValidate = true;
-  const btn = $<HTMLButtonElement>('[data-send]', form);
-  const plane = $('.send-plane', btn);
-  const label = $('[data-send-label]', btn);
-  const success = document.getElementById(form.dataset.success || '') as HTMLElement | null;
-
   function check(field: HTMLElement) {
     const input = $<HTMLInputElement>('input,textarea', field);
     const err = $('.field__err', field);
     const v = input.value.trim();
     let msg = '';
+    // Hidden fields (e.g. organisation name for an individual) are never required.
+    if (field.closest('[hidden]')) { field.removeAttribute('data-invalid'); input.setAttribute('aria-invalid', 'false'); if (err) err.textContent = ''; return true; }
     if (input.required && !v) msg = L.required;
     else if (v && input.type === 'tel' && !PHONE.test(v.replace(/[\s-]/g, ''))) msg = L.phoneInvalid;
     else if (v && input.type === 'email' && !EMAIL.test(v)) msg = L.emailInvalid;
     field.toggleAttribute('data-invalid', !!msg);
     input.setAttribute('aria-invalid', String(!!msg));
-    err.textContent = msg;
+    if (err) err.textContent = msg;
     return !msg;
   }
-  const fields = $$('.field', form).filter(f => f.querySelector('input,textarea'));
-  for (const f of fields) {
+  const fields = () => $$('.field', form).filter(f => f.querySelector('input,textarea'));
+  for (const f of fields()) {
     const input = $<HTMLInputElement>('input,textarea', f);
     input.addEventListener('blur', () => { if (input.value || f.hasAttribute('data-invalid')) check(f); });
     input.addEventListener('input', () => { if (f.hasAttribute('data-invalid')) check(f); });
   }
+  /** Validates every field; focuses the first problem and returns false if any. */
+  return function validate() {
+    const bad = fields().filter(f => !check(f));
+    if (bad.length) { $<HTMLInputElement>('input,textarea', bad[0]).focus(); toast({ title: L.fix }); }
+    return !bad.length;
+  };
+}
+
+export function mountForm(form: HTMLFormElement, opts: { beforeSend?: () => boolean; onSent?: (data: FormData) => void } = {}) {
+  const validate = wireValidation(form);
+  const btn = $<HTMLButtonElement>('[data-send]', form);
+  const plane = $('.send-plane', btn);
+  const label = $('[data-send-label]', btn);
+  const success = document.getElementById(form.dataset.success || '') as HTMLElement | null;
 
   let busy = false;
   form.addEventListener('submit', e => {
     e.preventDefault();
     if (busy) return;
     if (opts.beforeSend && !opts.beforeSend()) return;
-    const bad = fields.filter(f => !check(f));
-    if (bad.length) {
-      $<HTMLInputElement>('input,textarea', bad[0]).focus();
-      toast({ title: L.fix });
-      return;
-    }
+    if (!validate()) return;
     busy = true;
     btn.dataset.done = '';
     btn.setAttribute('aria-disabled', 'true');

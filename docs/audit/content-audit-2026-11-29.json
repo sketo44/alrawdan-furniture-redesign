@@ -1,0 +1,259 @@
+{
+ "counts": {
+  "siteProducts": 88,
+  "sourceProducts": 88,
+  "siteCategories": 11,
+  "sourceCategoriesWithProducts": 11
+ },
+ "missing": [],
+ "extra": [],
+ "nameMismatch": [],
+ "imageMismatch": [],
+ "descMismatch": [],
+ "categoryMismatch": [],
+ "dupNames": [
+  {
+   "key": "desks|مكتب مدير مودرن",
+   "ids": [
+    72,
+    73,
+    74
+   ]
+  },
+  {
+   "key": "desks|مكتب مودرن ميلامين",
+   "ids": [
+    53,
+    54,
+    55
+   ]
+  },
+  {
+   "key": "manager-chairs|كرسى دوار ظهر عالى",
+   "ids": [
+    135,
+    90,
+    91,
+    88,
+    92,
+    87
+   ]
+  },
+  {
+   "key": "manager-chairs|كرسى دوار ظهر عالى شبك",
+   "ids": [
+    85,
+    86
+   ]
+  },
+  {
+   "key": "manager-chairs|كرسى دوار للمديرين",
+   "ids": [
+    75,
+    83,
+    84,
+    79,
+    80,
+    81,
+    82
+   ]
+  },
+  {
+   "key": "staff-chairs|كرسى دوار ظهر شبك بدون مسند للرأس",
+   "ids": [
+    76,
+    78
+   ]
+  },
+  {
+   "key": "staff-chairs|كرسى دوار ظهر قصير",
+   "ids": [
+    100,
+    106,
+    101,
+    107,
+    102,
+    103
+   ]
+  },
+  {
+   "key": "staff-chairs|كرسى دوار ظهر قصير شبك",
+   "ids": [
+    96,
+    97,
+    98,
+    99
+   ]
+  },
+  {
+   "key": "staff-chairs|كرسى دوار ظهر وسط",
+   "ids": [
+    94,
+    95,
+    93
+   ]
+  },
+  {
+   "key": "visitor-chairs|كرسى انتظار ثابت",
+   "ids": [
+    113,
+    124,
+    108,
+    119,
+    114,
+    109,
+    120,
+    115,
+    110,
+    121,
+    116,
+    111,
+    122,
+    117,
+    112,
+    123,
+    118
+   ]
+  },
+  {
+   "key": "lab-chairs|كرسى معمل",
+   "ids": [
+    129,
+    130,
+    126,
+    127,
+    128
+   ]
+  },
+  {
+   "key": "waiting-chairs|كرسى انتظار استيل",
+   "ids": [
+    134,
+    131,
+    132,
+    133
+   ]
+  },
+  {
+   "key": "sofa-sets|اطقم كنبات",
+   "ids": [
+    64,
+    65
+   ]
+  },
+  {
+   "key": "workstations|وحدات عمل",
+   "ids": [
+    66,
+    67
+   ]
+  },
+  {
+   "key": "workstations|وحدات عمل صناعة وطنية",
+   "ids": [
+    140,
+    141
+   ]
+  },
+  {
+   "key": "theater-chairs|كرسى مسرح عالى الجودة",
+   "ids": [
+    139,
+    136,
+    137,
+    138
+   ]
+  }
+ ],
+ "dupImages": [
+  [
+   135,
+   104
+  ],
+  [
+   119,
+   118
+  ],
+  [
+   122,
+   123
+  ],
+  [
+   66,
+   141
+  ]
+ ],
+ "categoryCounts": [
+  {
+   "slug": "desks",
+   "site": 9,
+   "source": 9,
+   "nav": null
+  },
+  {
+   "slug": "manager-chairs",
+   "site": 19,
+   "source": 19,
+   "nav": "19"
+  },
+  {
+   "slug": "staff-chairs",
+   "site": 19,
+   "source": 19,
+   "nav": "19"
+  },
+  {
+   "slug": "visitor-chairs",
+   "site": 17,
+   "source": 17,
+   "nav": "17"
+  },
+  {
+   "slug": "lecture-chairs",
+   "site": 1,
+   "source": 1,
+   "nav": "1"
+  },
+  {
+   "slug": "lab-chairs",
+   "site": 5,
+   "source": 5,
+   "nav": "5"
+  },
+  {
+   "slug": "waiting-chairs",
+   "site": 4,
+   "source": 4,
+   "nav": "4"
+  },
+  {
+   "slug": "meeting-tables",
+   "site": 3,
+   "source": 3,
+   "nav": null
+  },
+  {
+   "slug": "sofa-sets",
+   "site": 3,
+   "source": 3,
+   "nav": null
+  },
+  {
+   "slug": "workstations",
+   "site": 4,
+   "source": 4,
+   "nav": null
+  },
+  {
+   "slug": "theater-chairs",
+   "site": 4,
+   "source": 4,
+   "nav": null
+  }
+ ],
+ "productsWithoutImage": [],
+ "contact": {
+  "sourceText": "مؤسسة محمد عبد الله محمد الروضان للأثاث\nطريق الملك عبد العزيز - خلف شركة الزاهد للمعدات الثقيلة \nبريدة - القصيم - المملكة العربية السعودية \nجوال : 00966569822562\nجوال : 00966568799384\nالبريد الالكترونى : sales@alrawdan-furniture.com\nالموقع الالكترونى : www.alrawdan-furniture.com.",
+  "contactPage": "اتصل بنا\n موقعنا\n مؤسسة محمد عبد الله محمد الروضان للأثاث\n طريق الملك عبد العزيز - خلف شركة الزاهد للمعدات الثقيلة\nبريدة - القصيم - المملكة العربية السعودية\nجوال المبيعات: 00966569822562\nالمدير العام : 00966503981815\n رقم الهاتف أو الجوال\n 0569822562 - 0503981815\n فاكس\n 00966503981815 \n أوقات العمل\n من 8 صباحا الى 1 مساءا\nمن الساعة 4 مساءا الى 10 مساءا"
+ }
+}

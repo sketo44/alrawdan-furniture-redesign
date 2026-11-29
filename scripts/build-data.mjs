@@ -21,6 +21,13 @@ const CATS = [
   { path: '63', slug: 'theater-chairs', group: 'theater', en: 'Theater Chairs', banner: '81c14e41c185.jpg' },
 ];
 
+// The only published review on the original site (product 51, read 2026-11-29 from
+// index.php?route=product/product/review&product_id=51): 5 stars, author and text as published.
+const REVIEWS = { 51: [{ author: 'احمد', date: '2017-12-18', rating: 5, text: 'ممتاز' }] };
+// Listings on the original site with the same name, category and identical main photo (content audit).
+// Kept as published; flagged for management to confirm. Not shown on the site.
+const DUPLICATES = { 119: 118, 123: 122 };
+
 const fileOf = u => img[u]?.file;
 const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
 const lines = s => (s || '').split('\n').map(l => l.replace(/^\s*\*\s*/, '').trim()).filter(Boolean);
@@ -44,6 +51,8 @@ for (const c of CATS) {
       name: { ar: pa.title.trim(), en: cap(pe.title.trim()) },
       desc: { ar: lines(pa.desc).filter(l => l !== pa.title.trim()), en: enLines },
       avail, images, featured: featured.has(id),
+      reviews: REVIEWS[id] ?? [],
+      possibleDuplicateOf: DUPLICATES[id] ?? null,
     });
   }
 }

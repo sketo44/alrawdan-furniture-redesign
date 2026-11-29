@@ -3,6 +3,7 @@
 import { gsap } from 'gsap';
 import { Flip } from 'gsap/Flip';
 import { $, $$, motionOK } from './env';
+import { matches } from '../lib/normalize';
 
 gsap.registerPlugin(Flip);
 
@@ -17,6 +18,8 @@ export function mountFilters(root: HTMLElement) {
   const countEl = $('[data-count-out]', root);
   const empty = $('[data-empty-state]', root);
   const reset = $('[data-reset]', root);
+  const clear = root.querySelector<HTMLButtonElement>('[data-clear]');
+  const activeLabel = root.querySelector<HTMLElement>('[data-active-label]');
 
   const params = new URLSearchParams(location.search);
   // A tab clicked before this module finished loading is queued by app.ts in data-pending.
@@ -50,15 +53,19 @@ export function mountFilters(root: HTMLElement) {
     subWrap.hidden = group !== 'chairs';
     if (group !== 'chairs') sub = '';
     subs.forEach(s => s.setAttribute('aria-pressed', String(s.dataset.sub === sub)));
-    const q = search.value.trim().toLowerCase();
+    const q = search.value.trim();
     const state = animate && motionOK() ? Flip.getState(cards, { props: 'opacity' }) : null;
     let n = 0;
     for (const c of cards) {
-      const ok = (group === 'all' || c.dataset.group === group) && (!sub || c.dataset.cat === sub) && (!q || (c.dataset.search || '').includes(q));
+      const ok = (group === 'all' || c.dataset.group === group) && (!sub || c.dataset.cat === sub) && matches(c.dataset.search || '', q);
       c.hidden = !ok; if (ok) n++;
     }
     countEl.textContent = String(n);
     empty.hidden = n > 0;
+    // Active filters summary + one-tap clear.
+    const parts = [group !== 'all' && tabs.find(t => t.dataset.group === group)?.firstChild?.textContent?.trim(), sub && subs.find(s => s.dataset.sub === sub)?.firstChild?.textContent?.trim(), q && `"${q}"`].filter(Boolean);
+    if (activeLabel) activeLabel.textContent = parts.length ? ` · ${parts.join(' · ')}` : '';
+    if (clear) clear.hidden = !parts.length;
     if (state) {
       Flip.from(state, {
         duration: .62, ease: 'power3.inOut', absolute: true, nested: true, stagger: { amount: .12 }, prune: true,
@@ -94,7 +101,13 @@ export function mountFilters(root: HTMLElement) {
   });
   let qt = 0;
   search.addEventListener('input', () => { clearTimeout(qt); qt = window.setTimeout(() => apply(), 180); });
-  reset.addEventListener('click', () => { group = 'all'; sub = ''; search.value = ''; apply(); search.focus(); });
+  const clearAll = () => { group = 'all'; sub = ''; search.value = ''; apply(); search.focus(); };
+  reset.addEventListener('click', clearAll);
+  clear?.addEventListener('click', clearAll);
+  empty.addEventListener('click', e => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('[data-jump]');
+    if (b) { group = b.dataset.jump!; sub = ''; search.value = ''; apply(); }
+  });
   addEventListener('resize', () => placeLeaf(false));
   apply(false);
   root.classList.add('is-ready');

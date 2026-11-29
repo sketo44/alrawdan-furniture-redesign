@@ -33,12 +33,17 @@ const ordered = groups.flatMap(g => groupCats(g).flatMap(c => products.filter(p 
     <div class="subs" data-subs hidden role="group" aria-label={d.products.subLabel}>
       {groupCats('chairs').map(c => <button type="button" class="chip" data-sub={c.slug} aria-pressed="false">{c.name[lang]} <small class="ltr-num">{c.count}</small></button>)}
     </div>
-    <p class="resultline muted" aria-live="polite"><span class="ltr-num" data-count-out>{products.length}</span> {d.products.results}</p>
+    <div class="resultline">
+      <p class="muted" aria-live="polite"><span class="ltr-num" data-count-out>{products.length}</span> {d.products.results}<span data-active-label></span></p>
+      <button type="button" class="clear-all" data-clear hidden><Icon name="close" />{lang === 'ar' ? 'مسح الفلاتر' : 'Clear filters'}</button>
+    </div>
     <div class="pgrid" data-grid>
       {ordered.map((p, i) => <ProductCard p={p} lang={lang} eager={i < 4} />)}
     </div>
     <div class="emptybox" data-empty-state hidden>
       <p class="display h-3">{d.products.none}</p>
+      <p class="muted">{lang === 'ar' ? 'جرّب كلمة أقصر، أو اسم التصنيف، أو رقم المرجع. أو تصفّح:' : 'Try a shorter word, a category name or a reference number. Or browse:'}</p>
+      <ul class="emptybox__cats">{groups.map(g => <li><button type="button" class="chip" data-jump={g}>{d.groups[g]}</button></li>)}</ul>
       <button type="button" class="btn btn--ghost" data-reset>{d.products.reset}</button>
     </div>
   </section>
@@ -64,7 +69,12 @@ const ordered = groups.flatMap(g => groupCats(g).flatMap(c => products.filter(p 
   .chip small { opacity: .8; }
   .chip:active { scale: .94; }
   .chip[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .resultline { margin-block: 1.6rem 1.4rem; font-size: var(--fs-sm); }
+  .resultline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; margin-block: 1.6rem 1.4rem; font-size: var(--fs-sm); }
+  .clear-all { display: inline-flex; align-items: center; gap: .4rem; min-block-size: 40px; padding: .35rem .9rem; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--stage); font-size: var(--fs-sm); transition: background .25s, color .25s; }
+  .clear-all[hidden] { display: none; }
+  .clear-all:hover { background: var(--ink); color: var(--paper); }
+  .clear-all :global(svg) { inline-size: 15px; block-size: 15px; }
+  .emptybox__cats { display: flex; flex-wrap: wrap; gap: .5rem; }
   .pgrid { position: relative; }
   :global(.pcard[hidden]) { display: none; }
   .emptybox { display: grid; justify-items: start; gap: 1rem; padding-block: 3rem; }

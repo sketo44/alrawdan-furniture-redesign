@@ -3,9 +3,15 @@ import * as store from './store';
 import { toast } from './toast';
 import { mountPointer } from './pointer';
 import { mountStepper } from './stepper';
+import { mountQuickSearch } from './quicksearch';
 import { $, $$, motionOK, i18n } from './env';
 
 const L = i18n();
+mountQuickSearch();
+// Opening search from the phone menu closes the menu first.
+document.addEventListener('click', e => {
+  if ((e.target as Element).closest('.sheet [data-qs-open]')) $<HTMLButtonElement>('[data-burger]')?.click();
+}, true);
 
 /* Prototype ribbon */
 const proto = $('#proto');
@@ -58,7 +64,7 @@ for (const m of $$('[data-media]')) {
 const io = new IntersectionObserver(es => {
   for (const e of es) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
 }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-$$('[data-reveal]').forEach(el => io.observe(el));
+$$('[data-reveal], [data-img-reveal]').forEach(el => io.observe(el));
 
 /* Quote counter in the header */
 const pill = $('[data-quote-pill]');
@@ -68,6 +74,13 @@ function paintCount(bump = false) {
   countEl.textContent = String(n);
   countEl.toggleAttribute('data-empty', n === 0);
   if (bump && motionOK()) { pill.classList.remove('is-bumped'); void pill.offsetWidth; pill.classList.add('is-bumped'); }
+  // Floating quote bar (phones): visible once the list has something in it.
+  const bar = $('[data-qbar]');
+  if (bar) {
+    bar.hidden = n === 0;
+    $('[data-qbar-count]', bar).textContent = String(n);
+    if (bump && n && motionOK()) bar.animate([{ transform: 'translateY(8px) scale(.97)' }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.3,1.4,.5,1)' });
+  }
 }
 paintCount();
 store.subscribe(() => paintCount(true));
@@ -102,6 +115,12 @@ $$('[data-stepper]').forEach(s => mountStepper(s));
 /* Pointer effects */
 mountPointer();
 
+/* Smooth scrolling (mouse/trackpad only, never with reduced motion), loaded after the page is ready */
+if (motionOK() && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const go = () => import('./smooth').then(m => m.mountSmooth());
+  document.readyState === 'complete' ? go() : addEventListener('load', go, { once: true });
+}
+
 /* Hero ornament from the logo (static; also drawn with reduced motion) */
 const heroEl = $('[data-hero]');
 if (heroEl) import('./hero-lines').then(m => m.drawHeroLines(heroEl));
@@ -127,4 +146,7 @@ if (quote) import('./quote').then(m => m.mountQuote(quote));
 const contact = $<HTMLFormElement>('[data-contact-form]');
 if (contact) import('./forms').then(m => m.mountForm(contact));
 const gallery = $('[data-gallery]');
-if (gallery) import('./gallery').then(m => m.mountGallery(gallery));
+if (gallery) {
+  import('./gallery').then(m => m.mountGallery(gallery));
+  import('./zoom').then(m => m.mountZoom(gallery));
+}

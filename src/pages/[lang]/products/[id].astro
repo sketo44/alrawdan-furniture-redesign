@@ -3,7 +3,8 @@ import Base from '../../../layouts/Base.astro';
 import Media from '../../../components/Media.astro';
 import Icon from '../../../components/Icon.astro';
 import ProductCard from '../../../components/ProductCard.astro';
-import { products, catBySlug, inCat, type Product } from '../../../lib/catalog';
+import { products, catBySlug, inCat, img, type Product } from '../../../lib/catalog';
+import { getImage } from 'astro:assets';
 import { t, href, langs, type Lang } from '../../../lib/i18n';
 
 export function getStaticPaths() {
@@ -15,7 +16,22 @@ const d = t[lang];
 const cat = catBySlug(p.cat);
 const name = p.name[lang];
 const desc = p.desc[lang];
-const related = inCat(p.cat).filter(x => x.id !== p.id).slice(0, 4);
+const siblings = inCat(p.cat);
+const related = siblings.filter(x => x.id !== p.id).slice(0, 8);
+// Previous / next within the same category, wrapping around.
+const at = siblings.findIndex(x => x.id === p.id);
+const prev = siblings.length > 1 ? siblings[(at - 1 + siblings.length) % siblings.length] : null;
+const next = siblings.length > 1 ? siblings[(at + 1) % siblings.length] : null;
+const navThumb = async (x: Product) => (await getImage({ src: img(x.images[0]), width: 160, format: 'webp', quality: 75 })).src;
+const prevThumb = prev ? await navThumb(prev) : '';
+const nextThumb = next ? await navThumb(next) : '';
+// High-resolution originals for the zoom viewer (never upscaled).
+const zoom = await Promise.all(p.images.map(async (f, i) => {
+  const m = img(f);
+  const r = await getImage({ src: m, width: Math.min(m.width, 1800), format: 'webp', quality: 86 });
+  return { src: r.src, w: m.width, h: m.height, alt: i === 0 ? name : `${name} — ${d.product.photo} ${i + 1}` };
+}));
+const fmtDate = (iso: string) => new Date(iso).toLocaleDateString(lang === 'ar' ? 'ar-SA-u-nu-latn-ca-gregory' : 'en-GB', { year: 'numeric', month: 'long', day: 'numeric' });
 const catHref = cat.group === 'chairs' || cat.slug === cat.group ? href(lang, `categories/${cat.slug}`) : href(lang, `categories/${cat.slug}`);
 ---
 <Base lang={lang} page="products" path={`products/${p.id}`} title={name} description={`${name} — ${cat.name[lang]}`}>
@@ -28,6 +44,8 @@ const catHref = cat.group === 'chairs' || cat.slug === cat.group ? href(lang, `c
     </ol>
     <div class="pd__grid">
       <section class="gal" data-gallery aria-roledescription={lang === 'ar' ? 'معرض' : 'gallery'} aria-label={d.product.gallery} tabindex="0">
+        <script type="application/json" data-zoom-data set:html={JSON.stringify(zoom)} />
+        <button type="button" class="gal__zoom" data-zoom-open aria-label={d.nav2.zoom}><Icon name="search" /><span>{d.nav2.zoom}</span></button>
         <div class="gal__vp">
           <ul class="gal__track" data-g-track>
             {p.images.map((f, i) => (
@@ -81,9 +99,33 @@ const catHref = cat.group === 'chairs' || cat.slug === cat.group ? href(lang, `c
           </button>
         </div>
         <p class="muted small">{d.product.priceNote}</p>
+        {p.reviews.length > 0 && (
+          <div class="review">
+            <h2 class="kicker">{d.review.title} <span class="ltr-num">({p.reviews.length})</span></h2>
+            {p.reviews.map(r => (
+              <figure class="review__item">
+                <div class="review__stars" role="img" aria-label={`${r.rating} ${d.review.stars}`}>{'★'.repeat(r.rating)}{'☆'.repeat(5 - r.rating)}</div>
+                <blockquote>{r.text}</blockquote>
+                <figcaption>{r.author} · <time datetime={r.date}>{fmtDate(r.date)}</time> · <span class="muted">{d.review.source}</span></figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
       </section>
     </div>
 
+    {prev && next && (
+      <nav class="pnav" aria-label={lang === 'ar' ? 'التنقل بين المنتجات' : 'Product navigation'}>
+        <a class="pnav__link pnav__prev" href={href(lang, `products/${prev.id}`)} rel="prev">
+          <span class="pnav__thumb"><img src={prevThumb} alt="" width="64" height="64" loading="lazy" /></span>
+          <span class="pnav__txt"><small>{d.nav2.prev}</small><b>{prev.name[lang]}</b><small class="ltr-num">#{prev.id}</small></span>
+        </a>
+        <a class="pnav__link pnav__next" href={href(lang, `products/${next.id}`)} rel="next">
+          <span class="pnav__txt"><small>{d.nav2.next}</small><b>{next.name[lang]}</b><small class="ltr-num">#{next.id}</small></span>
+          <span class="pnav__thumb"><img src={nextThumb} alt="" width="64" height="64" loading="lazy" /></span>
+        </a>
+      </nav>
+    )}
     {related.length > 0 && (
       <section class="section related" aria-labelledby="rel">
         <h2 id="rel" class="display h-2" data-split>{d.product.related}</h2>
@@ -94,6 +136,26 @@ const catHref = cat.group === 'chairs' || cat.slug === cat.group ? href(lang, `c
 </Base>
 
 <style>
+  .gal__zoom { position: absolute; z-index: 3; inset-block-start: .8rem; inset-inline-end: .8rem; display: inline-flex; align-items: center; gap: .4rem; min-block-size: 42px; padding: .4rem .9rem; border-radius: 999px; border: 1px solid var(--line); background: rgb(255 255 255 / .92); font-size: var(--fs-xs); transition: background .25s, color .25s; }
+  .gal__zoom:hover { background: var(--ink); color: #fff; }
+  .gal__zoom :global(svg) { inline-size: 16px; block-size: 16px; }
+  .gal__slide { cursor: zoom-in; }
+  .review { display: grid; gap: .8rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+  .review__item { margin: 0; display: grid; gap: .4rem; padding: 1rem 1.2rem; border-radius: 16px; background: var(--stage); border: 1px solid var(--line); }
+  .review__stars { color: #b8860b; letter-spacing: .1em; }
+  .review__item blockquote { margin: 0; font-size: var(--fs-lg); }
+  .review__item figcaption { font-size: var(--fs-xs); color: var(--ink-2); }
+  .pnav { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: var(--space-8); }
+  .pnav__link { display: flex; align-items: center; gap: .9rem; padding: .8rem 1rem; border-radius: 18px; border: 1px solid var(--line); background: var(--stage); transition: border-color .3s, box-shadow .3s; min-inline-size: 0; }
+  .pnav__link:hover { border-color: var(--line-strong); box-shadow: 0 18px 40px -28px rgb(2 26 51 / .45); }
+  .pnav__next { justify-content: flex-end; text-align: end; }
+  .pnav__thumb { inline-size: 64px; block-size: 64px; flex: none; border-radius: 12px; background: #fff; padding: 4px; }
+  .pnav__thumb img { inline-size: 100%; block-size: 100%; object-fit: contain; }
+  .pnav__txt { display: grid; gap: .1rem; min-inline-size: 0; }
+  .pnav__txt b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pnav__txt small { color: var(--ink-2); font-size: var(--fs-xs); }
+  @media (max-width: 560px) { .pnav__thumb { inline-size: 48px; block-size: 48px; } .pnav__link { padding: .6rem; gap: .6rem; } }
+
   .pd { padding-top: 1.5rem; }
   .pd__crumbs { margin-bottom: 1.5rem; }
   .pd__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 5rem); align-items: start; }

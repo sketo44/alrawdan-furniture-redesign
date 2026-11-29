@@ -27,6 +27,7 @@ const nav = [
   ['contact', d.nav.contact, 'contact'],
 ] as const;
 const canonical = new URL(href(lang, path), Astro.site).href;
+const catalogUrl = href(lang, 'catalog.json').slice(0, -1); // endpoint file, no trailing slash
 ---
 <!doctype html>
 <html lang={lang} dir={dir(lang)}>
@@ -69,6 +70,9 @@ const canonical = new URL(href(lang, path), Astro.site).href;
       </nav>
       <div class="header__actions">
         <a class="lang lang--desk" href={href(altLang, path)} hreflang={altLang} lang={altLang} aria-label={d.langLabel} data-lang-link>{d.langSwitch}</a>
+        <button class="search-btn" type="button" data-qs-open aria-haspopup="dialog" aria-label={d.search.title}>
+          <Icon name="search" /><span class="search-btn__label">{d.search.open}</span><kbd class="search-btn__kbd" aria-hidden="true">/</kbd>
+        </button>
         <a class="quote-pill" href={href(lang, 'quote')} aria-label={d.nav.quote} aria-current={page === 'quote' ? 'page' : undefined} data-quote-pill>
           <Icon name="list" />
           <span class="quote-pill__label">{d.nav.quote}</span>
@@ -82,6 +86,7 @@ const canonical = new URL(href(lang, path), Astro.site).href;
     </div>
   </header>
   <div class="sheet" id="sheet" data-sheet inert>
+    <button type="button" class="sheet__search" data-qs-open aria-haspopup="dialog"><Icon name="search" />{d.search.title}</button>
     <nav aria-label={d.menu}>
       <a href={href(lang)}>{d.nav.home}</a>
       {nav.map(([, label, p]) => <a href={href(lang, p)}>{label}</a>)}
@@ -96,6 +101,26 @@ const canonical = new URL(href(lang, path), Astro.site).href;
   <main id="main" tabindex="-1">
     <slot />
   </main>
+
+  <dialog class="qs" data-qs aria-labelledby="qs-title">
+    <div class="qs__box">
+      <div class="qs__top">
+        <h2 id="qs-title" class="sr-only">{d.search.title}</h2>
+        <Icon name="search" />
+        <input class="qs__input" type="search" data-qs-input placeholder={d.search.placeholder} aria-label={d.search.placeholder} autocomplete="off" aria-controls="qs-results" aria-describedby="qs-status" />
+        <button class="qs__close" type="button" data-qs-close aria-label={d.search.close}><Icon name="close" /></button>
+      </div>
+      <p class="qs__status" id="qs-status" data-qs-status aria-live="polite">{d.search.hint}</p>
+      <ul class="qs__results" id="qs-results" data-qs-results role="listbox" aria-label={d.search.title}></ul>
+      <a class="qs__all link-u" data-qs-all href={href(lang, 'products')}>{d.search.all}</a>
+    </div>
+  </dialog>
+
+  {page !== 'quote' && (
+    <a class="qbar" href={href(lang, 'quote')} data-qbar hidden>
+      <Icon name="list" /><span>{d.cta.bar}</span><b class="ltr-num" data-qbar-count>0</b><span class="qbar__items">{d.cta.items}</span><Icon name="arrow" class="arrow" />
+    </a>
+  )}
 
   <footer class="footer on-navy">
     <svg class="lines lines--quiet" data-lines data-seed="71" aria-hidden="true"></svg>
@@ -133,7 +158,7 @@ const canonical = new URL(href(lang, path), Astro.site).href;
   </footer>
 
   <div class="toasts" data-toasts role="region" aria-label={lang === 'ar' ? 'الإشعارات' : 'Notifications'}></div>
-  <script type="application/json" id="i18n" set:html={JSON.stringify({ lang, product: d.product, quote: d.quote, toast: d.toast, quoteHref: href(lang, 'quote') })} />
+  <script type="application/json" id="i18n" set:html={JSON.stringify({ lang, product: d.product, quote: d.quote, toast: d.toast, search: d.search, nav2: d.nav2, cta: d.cta, quoteHref: href(lang, 'quote'), productsHref: href(lang, 'products'), catalogUrl })} />
   <script>import '../scripts/app';</script>
 </body>
 </html>

@@ -1,0 +1,42 @@
+[
+ {
+  "page": "ar/",
+  "performance": 96,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 66,
+  "LCP": "1.6 s",
+  "TBT": "210 ms",
+  "CLS": "0"
+ },
+ {
+  "page": "ar/products/",
+  "performance": 99,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 66,
+  "LCP": "1.9 s",
+  "TBT": "80 ms",
+  "CLS": "0"
+ },
+ {
+  "page": "ar/products/51/",
+  "performance": 94,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 66,
+  "LCP": "2.0 s",
+  "TBT": "270 ms",
+  "CLS": "0"
+ },
+ {
+  "page": "ar/quote/",
+  "performance": 100,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 66,
+  "LCP": "1.5 s",
+  "TBT": "10 ms",
+  "CLS": "0"
+ }
+]

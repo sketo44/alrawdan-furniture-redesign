@@ -11,7 +11,7 @@ export default defineConfig({
   fullyParallel: true,
   workers: 4,
   reporter: [['list'], ['html', { open: 'never' }], ['json', { outputFile: 'test-results/results.json' }]],
-  use: { baseURL: process.env.BASE_URL || 'http://localhost:4321', trace: 'retain-on-failure', browserName: 'firefox', launchOptions },
+  use: { baseURL: (process.env.BASE_URL || 'http://localhost:4321').replace(/\/?$/, '/'), trace: 'retain-on-failure', browserName: 'firefox', launchOptions },
   webServer: process.env.BASE_URL ? undefined : { command: 'npx astro preview --port 4321', url: 'http://localhost:4321/ar/', reuseExistingServer: true, timeout: 60_000 },
   projects: [
     { name: 'firefox-desktop', use: { browserName: 'firefox', viewport: { width: 1440, height: 900 } } },

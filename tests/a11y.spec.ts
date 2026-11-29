@@ -4,7 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 for (const lang of ['ar', 'en']) for (const p of ['', 'products', 'products/51', 'quote', 'contact', 'about', 'projects']) {
   test(`axe ${lang}/${p || 'home'}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto(`/${lang}/${p ? p + '/' : ''}`);
+    await page.goto(`${lang}/${p ? p + '/' : ''}`);
     await page.waitForLoadState('networkidle');
     const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
     const serious = r.violations.filter(v => ['serious', 'critical'].includes(v.impact || ''));

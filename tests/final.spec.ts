@@ -4,7 +4,7 @@ import catalog from '../src/data/catalog.json' with { type: 'json' };
 const isMobile = (p: Page) => (p.viewportSize()?.width ?? 1440) < 768;
 
 test('quick search: Arabic spelling variants, English, reference number, keyboard', async ({ page }) => {
-  await page.goto('/ar/');
+  await page.goto('ar/');
   if (isMobile(page)) {
     await page.locator('[data-burger]').click();
     await page.locator('.sheet [data-qs-open]').click();
@@ -35,7 +35,7 @@ test('quick search: Arabic spelling variants, English, reference number, keyboar
 });
 
 test('products page: normalized search, active-filter summary and clear-all', async ({ page }) => {
-  await page.goto('/ar/products/');
+  await page.goto('ar/products/');
   const count = page.locator('[data-count-out]');
   await page.locator('[data-search-input]').fill('كرسي انتظار');
   await expect(count).not.toHaveText('88');
@@ -55,7 +55,7 @@ test('products page: normalized search, active-filter summary and clear-all', as
 });
 
 test('product page: zoom viewer, photos, review, previous/next', async ({ page }) => {
-  await page.goto('/ar/products/51/');
+  await page.goto('ar/products/51/');
   await expect(page.locator('.review')).toContainText('ممتاز');
   await expect(page.locator('.review__stars')).toHaveAttribute('aria-label', /5/);
   await page.locator('[data-zoom-open]').click();
@@ -80,7 +80,7 @@ test('product page: zoom viewer, photos, review, previous/next', async ({ page }
 
 test('product cards: second photo on hover and photo count', async ({ page }) => {
   test.skip(isMobile(page), 'hover only');
-  await page.goto('/en/categories/manager-chairs/');
+  await page.goto('en/categories/manager-chairs/');
   const card = page.locator('.pcard--alt').first();
   await expect(card.locator('.pcard__count')).toBeVisible();
   await card.hover();
@@ -88,7 +88,7 @@ test('product cards: second photo on hover and photo count', async ({ page }) =>
 });
 
 test('catalog PDF link on the home page responds with a PDF', async ({ page, request }) => {
-  await page.goto('/ar/');
+  await page.goto('ar/');
   const href = await page.locator('.band--cat a.btn').getAttribute('href');
   expect(href).toContain('catlog.pdf');
   const r = await request.get(href!, { headers: { Range: 'bytes=0-1023' } });
@@ -98,7 +98,7 @@ test('catalog PDF link on the home page responds with a PDF', async ({ page, req
 
 test('floating quote bar appears on phones once the list has items', async ({ page }) => {
   test.skip(!isMobile(page), 'phones only');
-  await page.goto('/ar/products/');
+  await page.goto('ar/products/');
   await expect(page.locator('[data-qbar]')).toBeHidden();
   await page.locator('[data-pcard]').first().locator('[data-add]').click();
   await expect(page.locator('[data-qbar]')).toBeVisible();
@@ -109,7 +109,7 @@ test('floating quote bar appears on phones once the list has items', async ({ pa
 
 test('smooth scroll is active on desktop and image reveal opens on scroll', async ({ page }) => {
   test.skip(isMobile(page), 'mouse/trackpad only');
-  await page.goto('/ar/');
+  await page.goto('ar/');
   await expect(page.locator('html')).toHaveClass(/lenis/, { timeout: 8000 });
   const fig = page.locator('.spaces__img');
   await fig.scrollIntoViewIfNeeded();
@@ -120,7 +120,7 @@ for (const width of [360, 390, 430, 768, 1024, 1440, 1920]) {
   test(`no horizontal overflow at ${width}px (AR + EN key pages)`, async ({ browser }) => {
     const ctx = await browser.newContext({ viewport: { width, height: 900 }, hasTouch: width < 768 });
     const page = await ctx.newPage();
-    for (const path of ['/ar/', '/en/', '/ar/products/', '/ar/products/51/', '/ar/categories/chairs/', '/ar/quote/', '/en/contact/', '/ar/projects/', '/ar/about/']) {
+    for (const path of ['ar/', 'en/', 'ar/products/', 'ar/products/51/', 'ar/categories/chairs/', 'ar/quote/', 'en/contact/', 'ar/projects/', 'ar/about/']) {
       await page.goto(path);
       await page.waitForLoadState('networkidle');
       const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
@@ -145,7 +145,7 @@ test('every product page renders its title and main photo (AR + EN)', async ({ p
   test.skip(isMobile(page), 'run once');
   test.setTimeout(10 * 60_000);
   for (const lang of ['ar', 'en'] as const) for (const p of catalog.products) {
-    await page.goto(`/${lang}/products/${p.id}/`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${lang}/products/${p.id}/`, { waitUntil: 'domcontentloaded' });
     await expect(page.locator('h1')).toHaveText(p.name[lang]);
     const main = page.locator('.gal__slide img').first();
     await expect.poll(() => main.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), { message: `${lang}/${p.id} image` }).toBe(true);
@@ -156,15 +156,15 @@ test('every product page renders its title and main photo (AR + EN)', async ({ p
 test('every category page lists exactly its products', async ({ page }) => {
   test.skip(isMobile(page), 'run once');
   for (const c of catalog.categories) {
-    await page.goto(`/ar/categories/${c.slug}/`);
+    await page.goto(`ar/categories/${c.slug}/`);
     await expect(page.locator('[data-pcard]')).toHaveCount(c.count);
   }
-  await page.goto('/ar/categories/chairs/');
+  await page.goto('ar/categories/chairs/');
   await expect(page.locator('[data-pcard]')).toHaveCount(catalog.categories.filter(c => c.group === 'chairs').reduce((s, c) => s + c.count, 0));
 });
 
 test('no product price or 0.00 anywhere', async ({ page }) => {
-  for (const path of ['/ar/products/', '/en/products/', '/ar/products/63/', '/en/products/51/']) {
+  for (const path of ['ar/products/', 'en/products/', 'ar/products/63/', 'en/products/51/']) {
     await page.goto(path);
     const text = await page.locator('main').innerText();
     expect(text).not.toMatch(/0\.00|\$\s?\d|ر\.س|SAR\s?\d/);

@@ -23,7 +23,7 @@ test.describe('every page loads cleanly', () => {
   for (const lang of LANGS) for (const p of PAGES) {
     test(`${lang}/${p || 'home'}`, async ({ page }) => {
       const w = watch(page);
-      const res = await page.goto(`/${lang}/${p ? p + '/' : ''}`);
+      const res = await page.goto(`${lang}/${p ? p + '/' : ''}`);
       expect(res?.status()).toBe(200);
       await expect(page.locator('html')).toHaveAttribute('lang', lang);
       await expect(page.locator('html')).toHaveAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
@@ -41,7 +41,7 @@ test.describe('every page loads cleanly', () => {
 
 test('all 88 product pages exist in both languages with original images', async ({ request }) => {
   for (const lang of LANGS) for (const p of catalog.products) {
-    const r = await request.get(`/${lang}/products/${p.id}/`);
+    const r = await request.get(`${lang}/products/${p.id}/`);
     expect(r.status(), `${lang}/${p.id}`).toBe(200);
     const html = await r.text();
     expect(html).toContain(p.name[lang].replace(/&/g, '&amp;').slice(0, 10));
@@ -49,22 +49,22 @@ test('all 88 product pages exist in both languages with original images', async 
 });
 
 test('root redirects to a language and 404 page works', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.waitForURL(/\/(ar|en)\/$/);
-  const r = await page.goto('/nope-does-not-exist/');
+  const r = await page.goto('nope-does-not-exist/');
   expect(r?.status()).toBe(404);
   await expect(page.locator('h1')).toBeVisible();
 });
 
 test('navigation links and language switch keep the current page', async ({ page }) => {
-  await page.goto('/ar/products/51/');
+  await page.goto('ar/products/51/');
   const sw = isMobile(page) ? null : page.locator('.lang--desk');
   if (sw) {
     await sw.click();
     await expect(page).toHaveURL(/\/en\/products\/51\/$/);
     await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
   }
-  await page.goto('/en/');
+  await page.goto('en/');
   if (!isMobile(page)) {
     for (const [label, path] of [['Products', 'products'], ['Projects', 'projects'], ['About', 'about'], ['Contact', 'contact']]) {
       await page.locator('.nav').getByRole('link', { name: label }).click();
@@ -76,7 +76,7 @@ test('navigation links and language switch keep the current page', async ({ page
 
 test('mobile menu morphs open and closes (Escape and link)', async ({ page }) => {
   test.skip(!isMobile(page), 'mobile only');
-  await page.goto('/ar/');
+  await page.goto('ar/');
   const burger = page.locator('[data-burger]');
   await burger.click();
   await expect(burger).toHaveAttribute('aria-expanded', 'true');
@@ -92,7 +92,7 @@ test('mobile menu morphs open and closes (Escape and link)', async ({ page }) =>
 });
 
 test('animated product filters, chair families and search', async ({ page }) => {
-  await page.goto('/en/products/');
+  await page.goto('en/products/');
   const count = page.locator('[data-count-out]');
   await expect(count).toHaveText('88');
   await page.locator('button[data-group="chairs"]').click();
@@ -110,28 +110,28 @@ test('animated product filters, chair families and search', async ({ page }) => 
   await page.locator('[data-search-input]').fill('xmesh');
   await expect(count).not.toHaveText('88');
   // Deep link restores the filter state.
-  await page.goto('/en/products/?g=theater');
+  await page.goto('en/products/?g=theater');
   await expect(count).toHaveText('4');
   await expect(page.locator('button[data-group="theater"]')).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('quote flow: add, quantities, notes, remove + undo, draft, review, edit, confirm, WhatsApp copy', async ({ page }) => {
   const w = watch(page);
-  await page.goto('/ar/products/');
+  await page.goto('ar/products/');
   const card = page.locator('[data-pcard]').first();
   await card.hover();
   await card.locator('[data-add]').click();
   await expect(page.locator('.toast').first()).toBeVisible();
   await expect(page.locator('[data-quote-count]')).toHaveText('1');
 
-  await page.goto('/ar/products/51/');
+  await page.goto('ar/products/51/');
   const plus = page.locator('#pd-qty [data-step="1"]');
   await plus.click(); await plus.click();
   await expect(page.locator('#pd-qty .reels')).toHaveAttribute('aria-valuenow', '3');
   await page.locator('.buy__add').click();
   await expect(page.locator('[data-quote-count]')).toHaveText('4');
 
-  await page.goto('/ar/quote/');
+  await page.goto('ar/quote/');
   const rows = page.locator('.qrow');
   await expect(rows).toHaveCount(2);
   await expect(rows.first().locator('img')).toBeVisible();
@@ -156,8 +156,8 @@ test('quote flow: add, quantities, notes, remove + undo, draft, review, edit, co
   await page.locator('#f-name').fill('اختبار');
   await page.locator('#f-phone').fill('12345');
   await page.locator('#f-city').fill('بريدة');
-  await page.goto('/ar/about/');
-  await page.goto('/ar/quote/');
+  await page.goto('ar/about/');
+  await page.goto('ar/quote/');
   await expect(page.locator('#f-name')).toHaveValue('اختبار');
   await expect(page.locator('#f-org')).toHaveValue('شركة تجريبية');
   await expect(page.locator('.qrow').last().locator('[data-note]')).toHaveValue('لون أسود');
@@ -195,7 +195,7 @@ test('quote flow: add, quantities, notes, remove + undo, draft, review, edit, co
 
 test('contact demo form validates and never sends', async ({ page }) => {
   const w = watch(page);
-  await page.goto('/en/contact/');
+  await page.goto('en/contact/');
   await page.locator('[data-send]').click();
   await expect(page.locator('#c-msg')).toHaveAttribute('aria-invalid', 'true');
   await page.locator('#c-name').fill('Test');
@@ -212,7 +212,7 @@ test('contact demo form validates and never sends', async ({ page }) => {
 });
 
 test('cover flow: buttons, keyboard and swipe', async ({ page }) => {
-  await page.goto('/ar/');
+  await page.goto('ar/');
   const cf = page.locator('[data-coverflow]');
   await cf.scrollIntoViewIfNeeded();
   await expect(cf).toHaveClass(/is-ready/);
@@ -242,7 +242,7 @@ test('cover flow: buttons, keyboard and swipe', async ({ page }) => {
 });
 
 test('product gallery: thumbnails and swipe', async ({ page }) => {
-  await page.goto('/en/products/51/');
+  await page.goto('en/products/51/');
   const g = page.locator('[data-gallery]');
   await expect(g).toHaveClass(/is-ready/);
   const n = g.locator('[data-g-count]');
@@ -260,7 +260,7 @@ test('product gallery: thumbnails and swipe', async ({ page }) => {
 });
 
 test('toast can be swiped away', async ({ page }) => {
-  await page.goto('/en/products/');
+  await page.goto('en/products/');
   const card = page.locator('[data-pcard]').nth(1);
   await card.hover();
   await card.locator('[data-add]').click();
@@ -274,7 +274,7 @@ test('toast can be swiped away', async ({ page }) => {
 });
 
 test('cinematic hero opens the arch on scroll', async ({ page }) => {
-  await page.goto('/ar/');
+  await page.goto('ar/');
   await expect(page.locator('html')).toHaveClass(/has-scrub/);
   const clip = () => page.locator('[data-hero-stage]').evaluate(e => getComputedStyle(e).clipPath);
   const start = await clip();
@@ -290,7 +290,7 @@ test('cinematic hero opens the arch on scroll', async ({ page }) => {
 
 test('pointer effects respond (magnetic button, tilt card, light)', async ({ page }) => {
   test.skip(isMobile(page), 'fine pointer only');
-  await page.goto('/en/');
+  await page.goto('en/');
   const btn = page.locator('.hero [data-magnetic]').first();
   const b = (await btn.boundingBox())!;
   await page.mouse.move(b.x + b.width * 0.7, b.y + b.height / 2);
@@ -307,7 +307,7 @@ test('pointer effects respond (magnetic button, tilt card, light)', async ({ pag
 });
 
 test('header morphs to compact pill on scroll', async ({ page }) => {
-  await page.goto('/en/about/');
+  await page.goto('en/about/');
   await expect(page.locator('#header')).not.toHaveClass(/is-compact/);
   await page.mouse.wheel(0, 600);
   await expect(page.locator('#header')).toHaveClass(/is-compact/);
@@ -316,17 +316,17 @@ test('header morphs to compact pill on scroll', async ({ page }) => {
 test.describe('reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
   test('no scroll pinning, content visible, filters still work', async ({ page }) => {
-    await page.goto('/ar/');
+    await page.goto('ar/');
     await expect(page.locator('html')).not.toHaveClass(/has-scrub/);
     const op = await page.locator('[data-reveal]').first().evaluate(e => getComputedStyle(e).opacity);
     expect(op).toBe('1');
-    await page.goto('/en/products/?g=sofas');
+    await page.goto('en/products/?g=sofas');
     await expect(page.locator('[data-count-out]')).toHaveText('3');
   });
 });
 
 test('logo line field: diamond travels its line, stays on screen and off the doorway', async ({ page }) => {
-  await page.goto('/ar/');
+  await page.goto('ar/');
   await expect(page.locator('.lines-runner')).toHaveClass(/is-on/, { timeout: 8000 });
   const vp = page.viewportSize()!;
   // Every navy section on the page carries a generated line field.
@@ -366,7 +366,7 @@ test('logo line field: diamond travels its line, stays on screen and off the doo
 test.describe('line field with reduced motion', () => {
   test.use({ reducedMotion: 'reduce' });
   test('lines are drawn and the diamond rests at the apex', async ({ page }) => {
-    await page.goto('/ar/');
+    await page.goto('ar/');
     await page.waitForTimeout(1200);
     await expect(page.locator('.lines-runner')).toHaveClass(/is-on/);
     const a = await page.locator('.lines-runner').evaluate(e => e.style.translate);

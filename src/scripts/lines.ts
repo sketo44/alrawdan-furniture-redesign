@@ -6,7 +6,6 @@ import { archGeom, ECHO } from './hero-lines';
 import { motionOK } from './env';
 
 type P = { x: number; y: number };
-const NS = 'http://www.w3.org/2000/svg';
 
 function rng(seed: number) {
   return () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -140,53 +139,51 @@ function build(svg: SVGSVGElement) {
   return { w, h, strands, runner, runnerStart };
 }
 
+const idle = (fn: () => void) => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 300));
+const afterLoad = (fn: () => void) => (document.readyState === 'complete' ? idle(fn) : addEventListener('load', () => idle(fn), { once: true }));
+
 export function mountLines(svg: SVGSVGElement) {
-  let raf = 0, visible = false, lastW = 0, lastH = 0;
-  let runnerPath: SVGPathElement | null = null, trail: SVGPathElement | null = null, diamond: SVGGElement | null = null;
+  let raf = 0, visible = false, lastW = 0, lastH = 0, ready = false;
+  let route: SVGPathElement | null = null;
+  let runner: HTMLElement | null = null;
   let L = 0, t0 = 0;
+  const host = svg.parentElement as HTMLElement;
 
   function render() {
     const g = build(svg);
     if (!g) return;
     lastW = g.w; lastH = g.h;
     svg.setAttribute('viewBox', `0 0 ${g.w} ${g.h}`);
-    svg.replaceChildren();
-    const grp = document.createElementNS(NS, 'g');
-    grp.setAttribute('class', 'lines__field');
-    grp.innerHTML = g.strands.map(d => `<path d="${d}"/>`).join('');
-    svg.append(grp);
-    runnerPath = trail = diamond = null;
-    if (g.runner) {
-      runnerPath = document.createElementNS(NS, 'path');
-      runnerPath.setAttribute('d', g.runner);
-      runnerPath.setAttribute('class', 'lines__route');
-      trail = document.createElementNS(NS, 'path');
-      trail.setAttribute('d', g.runner);
-      trail.setAttribute('class', 'lines__trail');
-      diamond = document.createElementNS(NS, 'g');
-      diamond.setAttribute('class', 'lines__diamond');
-      diamond.innerHTML = '<rect x="-6.5" y="-6.5" width="13" height="13" transform="rotate(45)"/>';
-      svg.append(runnerPath, trail, diamond);
-      L = runnerPath.getTotalLength();
-      trail.style.strokeDasharray = `0 ${L + 100}`;
+    // One string assignment: the whole field is a single paint.
+    svg.innerHTML = `<g class="lines__field">${g.strands.map(d => `<path d="${d}"/>`).join('')}</g>` + (g.runner ? `<path class="lines__route" d="${g.runner}"/>` : '');
+    svg.classList.add('is-drawn');
+    route = svg.querySelector<SVGPathElement>('.lines__route');
+    if (route) {
+      runner ??= host.querySelector<HTMLElement>('[data-lines-runner]');
+      if (!runner) {
+        runner = document.createElement('span');
+        runner.className = 'lines-runner';
+        runner.setAttribute('aria-hidden', 'true');
+        svg.after(runner);
+      }
+      L = route.getTotalLength();
       place(0);
+      runner.classList.add('is-on');
       t0 = performance.now();
     }
   }
 
-  const TRAIL = 90, SPEED = 70, REST = 1600, TURN = 900;
+  const SPEED = 70, REST = 1800, TURN = 900;
   function place(s: number) {
-    if (!runnerPath || !diamond || !trail) return;
-    const p = runnerPath.getPointAtLength(s);
-    diamond.setAttribute('transform', `translate(${p.x} ${p.y})`);
-    const len = Math.min(TRAIL, s);
-    trail.style.strokeDasharray = `${len} ${L + TRAIL * 2}`;
-    trail.style.strokeDashoffset = String(-(s - len));
+    if (!route || !runner) return;
+    const p = route.getPointAtLength(s);
+    // `translate` (not `transform`) so the 45° `rotate` stays local to the diamond.
+    runner.style.translate = `${p.x}px ${p.y}px`;
   }
   const ease = (x: number) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
   function tick(now: number) {
     raf = 0;
-    if (!visible || !runnerPath) return;
+    if (!visible || !route) return;
     // Out along the strand, a short pause, back home to the doorway's apex, a longer pause.
     const leg = (L / SPEED) * 1000, cycle = 2 * leg + REST + TURN;
     let k = (now - t0) % cycle, s = 0;
@@ -197,17 +194,19 @@ export function mountLines(svg: SVGSVGElement) {
     place(s);
     raf = requestAnimationFrame(tick);
   }
-  const start = () => { if (!raf && motionOK() && runnerPath) raf = requestAnimationFrame(tick); };
+  const start = () => { if (!raf && ready && visible && motionOK() && route) raf = requestAnimationFrame(tick); };
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; };
 
-  render();
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting && !document.hidden; visible ? start() : (cancelAnimationFrame(raf), (raf = 0)); }).observe(svg);
-  document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) start(); });
-  let rt = 0;
-  new ResizeObserver(() => {
-    const host = svg.parentElement!;
-    // Ignore small height changes from mobile browser toolbars; rebuild on real layout changes.
-    if (Math.abs(host.clientWidth - lastW) < 24 && Math.abs(host.clientHeight - lastH) < 140) return;
-    clearTimeout(rt); rt = window.setTimeout(() => { render(); start(); }, 180);
-  }).observe(svg.parentElement!);
-  document.fonts?.ready.then(() => { render(); start(); });
+  // Decorative: draw once the page has loaded and the browser is idle, so it never delays content.
+  afterLoad(() => {
+    render(); ready = true;
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting && !document.hidden; visible ? start() : stop(); }).observe(svg);
+    document.addEventListener('visibilitychange', () => { visible = !document.hidden && visible; document.hidden ? stop() : start(); });
+    let rt = 0;
+    new ResizeObserver(() => {
+      // Ignore small height changes from mobile browser toolbars; rebuild on real layout changes.
+      if (Math.abs(host.clientWidth - lastW) < 24 && Math.abs(host.clientHeight - lastH) < 140) return;
+      clearTimeout(rt); rt = window.setTimeout(() => { stop(); render(); start(); }, 200);
+    }).observe(host);
+  });
 }

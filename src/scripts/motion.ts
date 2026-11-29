@@ -11,7 +11,9 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 export async function mountMotion() {
   await document.fonts.ready; // split after webfonts so line breaks are final
 
-  for (const el of $$('[data-split]')) {
+  const splitIO = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { splitIO.unobserve(e.target); split(e.target as HTMLElement); } }, { rootMargin: '25% 0px' });
+  for (const el of $$('[data-split]')) el.closest('[data-hero]') ? split(el) : splitIO.observe(el);
+  function split(el: HTMLElement) {
     const inHero = !!el.closest('[data-hero]');
     // Words only (never characters) so Arabic letters keep their joined forms.
     SplitText.create(el, {
@@ -45,7 +47,7 @@ function mountHero(hero: HTMLElement) {
   const scroll = $('.hero__scroll', hero);
 
   const echo = $('[data-hero-echo]', hero);
-  const lines = $('.hero__lines', hero);
+  const lines = $$('.hero__lines, [data-lines-runner]', hero);
   const arch = () => archClip(archGeom(stage));
 
   gsap.from([stage, echo], { y: () => stage.clientHeight * 0.18, duration: 1.4, ease: 'expo.out', delay: .1 });
@@ -56,7 +58,7 @@ function mountHero(hero: HTMLElement) {
   tl.to(copy, { yPercent: -18, autoAlpha: 0, duration: 0.24 }, 0)
     .to(scroll, { autoAlpha: 0, duration: 0.1 }, 0)
     // The line field (and the travelling diamond) clears before the doorway starts to open.
-    .to([lines, echo], { autoAlpha: 0, duration: 0.05 }, 0)
+    .to([...lines, echo], { autoAlpha: 0, duration: 0.05 }, 0)
     .fromTo(stage, { clipPath: arch }, { clipPath: 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)', duration: 0.34, ease: 'power2.inOut', immediateRender: true }, 0.05)
     .to(media, { scale: 1.32, yPercent: -10, duration: 0.34, ease: 'power2.inOut' }, 0.05)
     .to(caps[0], { autoAlpha: 1, duration: 0.06 }, 0.3);

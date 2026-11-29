@@ -45,9 +45,11 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.classList.con
 sheet.addEventListener('click', e => { if ((e.target as Element).closest('a')) setMenu(false); });
 
 /* Skeleton → image */
+const shimmerIO = new IntersectionObserver(es => { for (const e of es) e.target.classList.toggle('in-view', e.isIntersecting); }, { rootMargin: '100px' });
 for (const m of $$('[data-media]')) {
   const img = $<HTMLImageElement>('img', m);
-  const done = () => m.classList.add('is-loaded');
+  const done = () => { m.classList.add('is-loaded'); shimmerIO.unobserve(m); m.classList.remove('in-view'); };
+  shimmerIO.observe(m);
   if (img.complete && img.naturalWidth) done();
   else { img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true }); }
 }

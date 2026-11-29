@@ -1,0 +1,22 @@
+[
+ {
+  "page": "ar/",
+  "performance": 93,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 66,
+  "LCP": "2.8 s",
+  "TBT": "150 ms",
+  "CLS": "0.005"
+ },
+ {
+  "page": "ar/products/51/",
+  "performance": 91,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 66,
+  "LCP": "2.6 s",
+  "TBT": "260 ms",
+  "CLS": "0"
+ }
+]
